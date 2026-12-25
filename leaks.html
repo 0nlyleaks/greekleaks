@@ -479,35 +479,120 @@
     }
     .join-discord-button:hover { background: #4752c4; transform: scale(1.02); }
 
-    /* Footer */
+    /* ==================== FOOTER ==================== */
     footer {
       background: #010007;
-      padding: 50px 0 30px;
+      padding: 70px 0 30px;
       border-top: 1px solid #ff2f9250;
+      position: relative;
     }
+
     .footer-grid {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
+
+    .footer-brand h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ffb3d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand h3 i {
+      color: #ff2f92;
+      font-size: 1.5rem;
+    }
+
+    .footer-brand p {
+      max-width: 320px;
+      color: #8888aa;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+
     .social-links {
       display: flex;
-      gap: 15px;
-      margin-top: 12px;
+      gap: 10px;
     }
+
     .social-links a {
-      background: rgba(255,255,255,0.05);
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      transition: 0.2s;
+      color: #cbcbe3;
+      text-decoration: none;
+      transition: all 0.25s ease;
     }
-    .social-links a:hover { background: #ff2f92; transform: translateY(-3px); }
+
+    .social-links a:hover {
+      background: #ff2f92;
+      border-color: #ff2f92;
+      color: #000;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 47, 146, 0.4);
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 1.2rem;
+      position: relative;
+      padding-bottom: 0.7rem;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, #ff2f92, #ff69b4);
+      border-radius: 2px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: #8888aa;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.45rem 0;
+      transition: all 0.2s ease;
+      width: fit-content;
+    }
+
+    .footer-col a:hover {
+      color: #ff2f92;
+      transform: translateX(4px);
+    }
+
+    .copyright {
+      text-align: center;
+      color: #666;
+      font-size: 0.85rem;
+      padding-top: 2rem;
+      letter-spacing: 0.3px;
+    }
 
     .back-to-top {
       position: fixed;
@@ -551,6 +636,25 @@
       .header-content { flex-direction: column; }
       .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
       .page-hero h1 { font-size: 2rem; }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+      }
+      .footer-brand p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .footer-col a {
+        margin: 0 auto;
+      }
+      .social-links {
+        justify-content: center;
+      }
     }
     @media (max-width: 600px) {
       .timer-unit { min-width: 62px; padding: 9px 12px; border-radius: 14px; }
@@ -677,31 +781,30 @@
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <div>
+      <div class="footer-brand">
         <h3><i class="fas fa-folder-open"></i> 0nlyLeaks</h3>
-        <p style="max-width: 260px; color:#aaa;">The ultimate leaks archive – 5,000+ creators, 500GB+, updated hourly.</p>
+        <p>The ultimate leaks archive – 5,000+ creators, 500GB+, updated hourly.</p>
         <div class="social-links">
-          <a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i></a>
-          <a href="#"><i class="fab fa-telegram"></i></a>
-          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fab fa-discord"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
         </div>
       </div>
-      <div>
+      <div class="footer-col">
         <h4>Quick</h4>
-        <a href="index.html" style="display:block; color:#ccc;">Home</a>
-        <a href="index.html#pricing" style="display:block; color:#ccc;">Pricing</a>
-        <a href="leaks.html" style="display:block; color:#ccc;">Leaks</a>
+        <a href="index.html">Home</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="leaks.html">Leaks</a>
+        <a href="donations.html">Donations</a>
       </div>
-      <div>
+      <div class="footer-col">
         <h4>Support</h4>
-        <a href="#" style="color:#ccc;">24/7 Telegram</a>
-        <a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer" style="color:#ccc;">Discord Support</a>
-        <a href="#" style="color:#ccc;">Refund Policy</a>
+        <a href="#">24/7 Telegram</a>
+        <a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer">Discord Support</a>
+        <a href="#">Refund Policy</a>
       </div>
     </div>
-    <div class="copyright" style="text-align:center; padding-top: 2rem; border-top:1px solid #222; margin-top:2rem;">
-      © 2025 0nlyLeaks – Premium leaks archive. All rights reserved.
-    </div>
+    <div class="copyright">© 2025 0nlyLeaks – Premium leaks archive. All rights reserved.</div>
   </div>
 </footer>
 
