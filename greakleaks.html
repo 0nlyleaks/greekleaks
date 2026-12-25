@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Greek Leaks · Celebrities & TikTokers | 0nlyLeaks</title>
+    <meta name="description" content="Exclusive leaked content from Greek TikTokers, influencers, and celebrities. 50+ profiles." />
+
+    <!-- ===== FAVICON (taskbar / tab icon) ===== -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303030c'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff2f92'%3E0L%3C/text%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <!-- ===== ADCASH (placed as high as possible in <head>) ===== -->
+    <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+    <script type="text/javascript">
+        aclib.runAutoTag({
+            zoneId: 'uftqk1obnn',
+        });
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #03030c;
+            color: #f0f0f5;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            padding-top: 85px;
+        }
+
+        .cursor-glow {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ff2f92, transparent 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            filter: blur(8px);
+            opacity: 0.5;
+            transition: transform 0.08s;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a14; }
+        ::-webkit-scrollbar-thumb { background: #ff2f92; border-radius: 10px; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 48px; }
+
+        /* Header */
+        header {
+            background: rgba(3, 3, 12, 0.85);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 47, 146, 0.4);
+            transition: all 0.3s ease;
+        }
+        header.scrolled { background: rgba(3, 3, 12, 0.95); padding: 5px 0; }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #ffb3d0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .logo i { background: none; color: #ff2f92; font-size: 2rem; }
+
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a {
+            color: #cbcbe3;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #ff2f92; text-shadow: 0 0 8px #ff2f92; }
+
+        .purchase-btn {
+            background: linear-gradient(105deg, #ff2f92, #ff69b4);
+            padding: 10px 32px;
+            border-radius: 60px;
+            font-weight: 800;
+            color: #000;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(255, 47, 146, 0.5);
+        }
+        .purchase-btn:hover { transform: scale(1.03); box-shadow: 0 15px 35px rgba(255, 47, 146, 0.8); }
+
+        /* Hero */
+        .page-hero {
+            padding: 30px 0 20px;
+            text-align: center;
+        }
+        .page-hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #4da6ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .page-hero .subtitle {
+            color: #acaccc;
+            max-width: 700px;
+            margin: 0.5rem auto 0;
+            font-size: 1rem;
+        }
+        .page-hero .greek-badge {
+            display: inline-block;
+            margin-top: 12px;
+            background: rgba(0, 100, 200, 0.2);
+            border: 1px solid rgba(0, 100, 200, 0.4);
+            padding: 4px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #6db3ff;
+        }
+
+        /* Stats */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 15px 0 5px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 15px;
+        }
+        .stats-bar .stat-number { font-size: 1.4rem; font-weight: 800; color: #fff; }
+        .stats-bar .stat-label { font-size: 0.7rem; color: #8888aa; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* ---- SCROLL FOR MORE BUTTON ---- */
+        .scroll-more-wrap {
+            display: flex;
+            justify-content: center;
+            min-height: 52px;
+            margin-top: 22px;
+        }
+
+        .scroll-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffb3d0;
+            background: rgba(255, 47, 146, 0.08);
+            border: 1px solid rgba(255, 47, 146, 0.5);
+            border-radius: 60px;
+            padding: 12px 28px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: background 0.25s, border-color 0.25s, color 0.25s,
+                        box-shadow 0.25s, transform 0.25s, opacity 0.25s, visibility 0.25s;
+        }
+        .scroll-more-btn:hover {
+            background: rgba(255, 47, 146, 0.22);
+            border-color: #ff2f92;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(255, 47, 146, 0.45);
+            transform: translateY(-2px);
+        }
+        .scroll-more-btn i {
+            font-size: 0.85rem;
+            animation: bounceDown 1.6s ease-in-out infinite;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(5px); }
+        }
+
+        /* Floating state (once the in-flow button scrolls out of view) */
+        .scroll-more-btn.is-fixed {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 98;
+            background: rgba(10, 10, 22, 0.9);
+            border-color: rgba(255, 47, 146, 0.7);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        .scroll-more-btn.is-fixed:hover {
+            transform: translateX(-50%) translateY(-2px);
+        }
+
+        /* Fully hidden near the end of the page */
+        .scroll-more-btn.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Celebrity Grid - 3 columns */
+        .celebrity-grid {
+            padding: 20px 0 60px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        /* Card as a clickable link */
+        .celebrity-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            background: rgba(18, 18, 30, 0.7);
+            backdrop-filter: blur(6px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 47, 146, 0.15);
+            padding: 14px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .celebrity-card-link:hover {
+            transform: translateY(-3px);
+            border-color: #ff2f92;
+            background: rgba(30, 30, 55, 0.9);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        .celebrity-card-link .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a2a4a, #1a1a2e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #fff;
+            flex-shrink: 0;
+            border: 2px solid #ff2f9250;
+        }
+        .celebrity-card-link .info {
+            flex: 1;
+            min-width: 0;
+        }
+        .celebrity-card-link .info .name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #f0f0f5;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .celebrity-card-link .info .badge {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #8888aa;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+        .celebrity-card-link .info .badge i { color: #ff2f92; font-size: 0.5rem; }
+        .celebrity-card-link .link-icon {
+            color: #5865f2;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+        .celebrity-card-link:hover .link-icon {
+            opacity: 1;
+            transform: translateX(2px);
+            color: #ff2f92;
+        }
+
+        /* Discord Widget */
+        .discord-widget {
+            margin: 20px auto 40px;
+            max-width: 1000px;
+            background: linear-gradient(135deg, #1e1a3a, #0d0b1a);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            border: 2px solid rgba(88, 101, 242, 0.7);
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .discord-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 2;
+        }
+        .discord-icon-large {
+            background: #5865f2;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 0 18px #5865f2;
+        }
+        .discord-info-widget h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 2px; }
+        .discord-info-widget p { font-size: 0.8rem; color: #ccc; }
+        .online-status {
+            background: #23a55a;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        .join-discord-button {
+            background: #5865f2;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            color: white;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .join-discord-button:hover { background: #4752c4; transform: scale(1.02); }
+
+        /* Footer */
+        footer {
+            background: #010007;
+            padding: 40px 0 90px; /* extra bottom room for the floating button */
+            border-top: 1px solid #ff2f9250;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 12px;
+        }
+        .social-links a {
+            background: rgba(255,255,255,0.05);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: 0.2s;
+        }
+        .social-links a:hover { background: #ff2f92; transform: translateY(-3px); }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background: #ff2f92;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 1.2rem;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .back-to-top.active { opacity: 1; visibility: visible; }
+
+        @media (max-width: 992px) {
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .container { padding: 0 20px; }
+            .discord-widget { flex-direction: column; text-align: center; }
+            .discord-left { flex-direction: column; }
+            .header-content { flex-direction: column; }
+            .nav-links { gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+            .scroll-more-btn { font-size: 0.7rem; padding: 11px 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header id="mainHeader">
+    <div class="container">
+        <div class="header-content">
+            <a href="index.html" class="logo"><i class="fas fa-dragon"></i> 0nly<span>Leaks</span></a>
+            <div class="nav-links">
+                <a href="index.html">HOME</a>
+                <a href="index.html#pricing">PRICING</a>
+                <a href="leaks.html" class="active">LEAKS</a>
+                <a href="donations.html">DONATIONS</a>
+            </div>
+            <a href="index.html#pricing" class="purchase-btn"><i class="fas fa-gem"></i> UNLOCK VAULT</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <div data-aos="fade-down">
+                <span class="greek-badge"><i class="fas fa-flag"></i> HELLENIC LEAKS · CELEBRITY EDITION</span>
+                <h1>Greek TikTokers &amp; Celebrities</h1>
+                <p class="subtitle">Exclusive leaked content, private messages, and unreleased media from Greece’s most famous influencers.</p>
+            </div>
+            <div class="stats-bar" data-aos="fade-up">
+                <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Profiles</div></div>
+                <div class="stat-item"><div class="stat-number">1.2K</div><div class="stat-label">Files</div></div>
+                <div class="stat-item"><div class="stat-number">32 GB</div><div class="stat-label"></div></div>
+                <div class="stat-item"><div class="stat-number">2018–2026</div><div class="stat-label">Period</div></div>
+            </div>
+
+            <!-- Scroll for more -->
+            <div class="scroll-more-wrap">
+                <button type="button" class="scroll-more-btn" id="scrollMoreBtn" aria-label="Scroll for more">
+                    <span id="scrollMoreLabel">Scroll for more</span>
+                    <i class="fas fa-chevron-down" id="scrollMoreIcon"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="celebrity-grid" id="celebrityGridSection">
+        <div class="container">
+            <div class="grid-container" id="celebrityGrid">
+                <!-- Cards injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Discord Widget -->
+    <div class="container">
+        <div class="discord-widget" data-aos="zoom-in">
+            <div class="discord-left">
+                <div class="discord-icon-large"><i class="fab fa-discord"></i></div>
+                <div class="discord-info-widget">
+                    <h3><i class="fab fa-discord"></i> 0nlyLeaks Discord</h3>
+                    <p>Get access to all celebrity leak channels & request specific dossiers</p>
+                    <div class="online-status"><i class="fas fa-circle"></i> <span id="liveMemberCount">--</span> members online</div>
+                </div>
+            </div>
+            <a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer" class="join-discord-button"><i class="fab fa-discord"></i> JOIN SERVER →</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h3><i class="fas fa-folder-open"></i> 0nlyLeaks</h3>
+                <p style="max-width: 260px; color:#aaa;">The ultimate leaks archive – 5,000+ creators, 500GB+, updated hourly.</p>
+                <div class="social-links">
+                    <a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick</h4>
+                <a href="index.html" style="display:block; color:#ccc;">Home</a>
+                <a href="index.html#pricing" style="display:block; color:#ccc;">Pricing</a>
+                <a href="leaks.html" style="display:block; color:#ccc;">Leaks</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="#" style="color:#ccc;">24/7 Telegram</a>
+                <a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer" style="color:#ccc;">Discord Support</a>
+                <a href="#" style="color:#ccc;">Refund Policy</a>
+            </div>
+        </div>
+        <div class="copyright" style="text-align:center; padding-top: 2rem; border-top:1px solid #222; margin-top:2rem;">
+            &copy; 2025 0nlyLeaks – Premium leaks archive. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, once: true });
+
+    const cursor = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+    });
+
+    $(window).scroll(function() {
+        if ($(this).scrollTop() > 50) {
+            $('#mainHeader').addClass('scrolled');
+        } else {
+            $('#mainHeader').removeClass('scrolled');
+        }
+        if ($(this).scrollTop() > 300) {
+            $('#backToTop').addClass('active');
+        } else {
+            $('#backToTop').removeClass('active');
+        }
+    });
+    $('#backToTop').click(() => $('html,body').animate({ scrollTop: 0 }, 400));
+
+    // ---- SCROLL FOR MORE BUTTON ----
+    const scrollMoreBtn    = document.getElementById('scrollMoreBtn');
+    const scrollMoreWrap   = document.querySelector('.scroll-more-wrap');
+    const celebritySection = document.getElementById('celebrityGridSection');
+
+    function updateScrollMoreButton() {
+        if (!scrollMoreBtn || !scrollMoreWrap) return;
+
+        const wrapRect = scrollMoreWrap.getBoundingClientRect();
+
+        // Float whenever the in-flow button is out of view — above OR below the viewport.
+        // This fixes the button being invisible on initial load when the hero button
+        // sits below the fold (e.g. on mobile / short screens).
+        const outOfView = wrapRect.bottom < 0 || wrapRect.top > window.innerHeight;
+        scrollMoreBtn.classList.toggle('is-fixed', outOfView);
+
+        // Hide it completely near the end of the page
+        const nearBottom = window.innerHeight + window.scrollY >=
+                           document.documentElement.scrollHeight - 160;
+        scrollMoreBtn.classList.toggle('is-hidden', nearBottom);
+    }
+
+    scrollMoreBtn.addEventListener('click', () => {
+        const headerOffset = 100; // fixed header height
+        const targetY = celebritySection.getBoundingClientRect().top +
+                        window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(targetY, 0), behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', updateScrollMoreButton, { passive: true });
+    window.addEventListener('resize', updateScrollMoreButton);
+    window.addEventListener('load', updateScrollMoreButton);
+    updateScrollMoreButton();
+
+    // ---- CELEBRITY DATA & EXTERNAL LINKS ----
+    const celebrities = [
+        { name: "Adelfi Gkougkou", platform: "TikTok", link: "https://link-hub.net/1288063/qAcgYmwZDPhk" },
+        { name: "Ami Yami", platform: "Instagram", link: "https://link-center.net/1288063/ZEomaa5kDE1d" },
+        { name: "Annaki6869", platform: "OnlyFans", link: "https://direct-link.net/1288063/3QwAaB6iziZc" },
+        { name: "Arouvou", platform: "YouTube", link: "https://link-target.net/1288063/nTGCR0lqvgfD" },
+        { name: "Asimina Iglezoy", platform: "Twitter", link: "https://link-target.net/1288063/JXlcRVCKtLFo" },
+        { name: "Babypinksalt", platform: "TikTok", link: "https://link-target.net/1288063/eYE80XupJbpw" },
+        { name: "Bitsiou", platform: "Instagram", link: "https://link-hub.net/1288063/PYMJgQpo858p" },
+        { name: "CathleenBae", platform: "OnlyFans", link: "https://link-center.net/1288063/EfHApcYKtr1o" },
+        { name: "DatLilly", platform: "YouTube", link: "https://link-target.net/1288063/Ho7QtflfEUdR" },
+        { name: "Dwraaaa", platform: "Twitter", link: "https://link-hub.net/1288063/9yw2lvEfNrJF" },
+        { name: "Dwraaaa Rare", platform: "TikTok", link: "https://link-center.net/1288063/SYe6ortX7Ybj" },
+        { name: "Elena Avrami", platform: "Instagram", link: "https://link-hub.net/1288063/njmegTJRBN8m" },
+        { name: "Elenhh", platform: "OnlyFans", link: "https://link-center.net/1288063/GJBUFD6Ovqn7" },
+        { name: "Elsa Kr", platform: "YouTube", link: "https://link-hub.net/1288063/dkXQwL03rsDY" },
+        { name: "Emine", platform: "Twitter", link: "https://link-target.net/1288063/r3Ls8S0ieH1Q" },
+        { name: "Emine Apt", platform: "TikTok", link: "https://link-target.net/1288063/5qAlNvBJk3Yg" },
+        { name: "Evaki", platform: "Instagram", link: "https://link-target.net/1288063/N2QnifZmELSz" },
+        { name: "Foureira", platform: "OnlyFans", link: "https://direct-link.net/1288063/6N9wmlOSBkW7" },
+        { name: "Foureira Rare", platform: "YouTube", link: "https://direct-link.net/1288063/5eJQoomeAzho" },
+        { name: "Fyroy", platform: "Twitter", link: "https://link-hub.net/1288063/6UGCJkgaBxch" },
+        { name: "Giousef", platform: "TikTok", link: "https://link-hub.net/1288063/84qdQTdU4mZF" },
+        { name: "Gkougkou", platform: "Instagram", link: "https://link-hub.net/1288063/Tg9kSgCYD2lQ" },
+        { name: "GNTM", platform: "OnlyFans", link: "https://direct-link.net/1288063/g6zPU26AY8qf" },
+        { name: "Gwgoulii", platform: "YouTube", link: "https://link-hub.net/1288063/PEtF13YDcf3w" },
+        { name: "Helena Live", platform: "Twitter", link: "https://link-target.net/1288063/uTTUgWUlyRxY" },
+        { name: "Hotza", platform: "TikTok", link: "https://link-target.net/1288063/C8nysAxBolef" },
+        { name: "JoannaHarisi", platform: "Instagram", link: "https://link-center.net/1288063/5gZJHYqVdcKY" },
+        { name: "Kassia", platform: "OnlyFans", link: "https://direct-link.net/1288063/yZgO5UF4V5Z8" },
+        { name: "Keish Miziou", platform: "YouTube", link: "https://link-target.net/1288063/l8XePhIbBAmJ" },
+        { name: "KittyCatMia", platform: "Twitter", link: "https://link-center.net/1288063/WWlDM5bRn4kH" },
+        { name: "Kremlidou Rare", platform: "TikTok", link: "https://direct-link.net/1288063/X6jF2UxThLIB" },
+        { name: "Kremlidou", platform: "Instagram", link: "https://link-hub.net/1288063/0JxtiEvTNb0f" },
+        { name: "Krkt03", platform: "OnlyFans", link: "https://link-target.net/1288063/rcqJnZBcV5A2" },
+        { name: "Liliana Xioti", platform: "YouTube", link: "https://direct-link.net/1288063/1YUa8I4td3Hb" },
+        { name: "Loukia", platform: "Twitter", link: "https://link-center.net/1288063/ohUZZZusMClv" },
+        { name: "Lousinta", platform: "TikTok", link: "https://link-hub.net/1288063/oegDMOWEphGA" },
+        { name: "Lussy Scot", platform: "Instagram", link: "https://direct-link.net/1288063/FOagPGmCCY2c" },
+        { name: "Maria Niiii", platform: "OnlyFans", link: "https://link-center.net/1288063/HtkCmQA3LScy" },
+        { name: "Mariaaa", platform: "YouTube", link: "https://direct-link.net/1288063/tX9iKJdY8Iqm" },
+        { name: "Markella Ho", platform: "Twitter", link: "https://link-hub.net/1288063/kfEA0JAz7aRn" },
+        { name: "Memo Claudia", platform: "TikTok", link: "https://link-center.net/1288063/196UoDheqpxr" },
+        { name: "Mpalampani", platform: "Instagram", link: "https://link-hub.net/1288063/05lTaQhp77Wo" },
+        { name: "Natalia", platform: "OnlyFans", link: "https://link-center.net/1288063/0ohEffpaqH2E" },
+        { name: "Nefeli Pl", platform: "YouTube", link: "https://link-hub.net/1288063/xbrGuDjBeDbQ" },
+        { name: "NellyKitty", platform: "Twitter", link: "https://direct-link.net/1288063/dNwZ12gb1uH3" },
+        { name: "OhSoyBagia", platform: "TikTok", link: "https://link-hub.net/1288063/uAXhYrFz5Xic" },
+        { name: "Pothiti", platform: "Instagram", link: "https://link-hub.net/1288063/SYHaZ3rYTVLt" },
+        { name: "Ruketukee", platform: "OnlyFans", link: "https://direct-link.net/1288063/h72WGWwT12D3" },
+        { name: "Sasa Basta", platform: "YouTube", link: "https://link-hub.net/1288063/AgTVQ4CVSpmA" },
+        { name: "Seniora Elis", platform: "Twitter", link: "https://link-target.net/1288063/7NgedvobWIwE" },
+        { name: "Seniora Elis OF", platform: "TikTok", link: "https://link-center.net/1288063/0ogim0KsQQra" },
+        { name: "Sia Bachelor", platform: "Instagram", link: "https://link-hub.net/1288063/llh68AX6Z9mX" },
+        { name: "Siaag", platform: "OnlyFans", link: "https://link-center.net/1288063/4tPaK3CZgnwY" },
+        { name: "Simona-Stamati", platform: "YouTube", link: "https://link-hub.net/1288063/HI1RcsEsia4t" },
+        { name: "Sofia Furou", platform: "Twitter", link: "https://direct-link.net/1288063/f5wZKT37fUtr" }
+    ];
+
+    const grid = document.getElementById('celebrityGrid');
+
+    celebrities.forEach((celeb, index) => {
+        const initials = celeb.name.split(' ').map(w => w[0]).join('').substring(0, 2);
+        const card = document.createElement('a');
+        card.className = 'celebrity-card-link';
+        card.href = celeb.link;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('data-aos', 'fade-up');
+        card.setAttribute('data-aos-delay', (index % 12) * 20);
+
+        card.innerHTML = `
+            <div class="avatar">${initials}</div>
+            <div class="info">
+                <div class="name">${celeb.name}</div>
+                <div class="badge"><i class="fas fa-circle"></i> ${celeb.platform}</div>
+            </div>
+            <div class="link-icon"><i class="fas fa-external-link-alt"></i></div>
+        `;
+        grid.appendChild(card);
+    });
+
+    // ---- DISCORD MEMBER COUNT ----
+    const SERVER_ID = '1488611656706818079';
+    const memberSpan = document.getElementById('liveMemberCount');
+
+    async function updateDiscordCount() {
+        if (!memberSpan) return;
+        try {
+            const response = await fetch(`https://discord.com/api/guilds/${SERVER_ID}/widget.json`);
+            if (!response.ok) throw new Error('Widget not enabled');
+            const data = await response.json();
+            const onlineCount = data.members ? data.members.length : 0;
+            memberSpan.innerText = onlineCount;
+        } catch (error) {
+            console.warn('Could not fetch Discord member count:', error);
+            memberSpan.innerText = '?';
+        }
+    }
+
+    updateDiscordCount();
+    setInterval(updateDiscordCount, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>0nlyLeaks | Basic Pass – Monthly Access</title>
+  <meta name="description" content="Get the Basic Pass: full Discord/Telegram access, 30+ new folders daily, model requests. Only $15/month. Cancel anytime." />
+
+  <!-- ===== FAVICON (taskbar / tab icon) ===== -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303030c'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff2f92'%3E0L%3C/text%3E%3C/svg%3E">
+  <link rel="alternate icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <!-- ===== ADCASH (placed as high as possible in <head>) ===== -->
+  <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+  <script type="text/javascript">
+    aclib.runAutoTag({
+      zoneId: 'uftqk1obnn',
+    });
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #03030c;
+      color: #f0f0f5;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    .cursor-glow {
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, #ff2f92, transparent 70%);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      filter: blur(8px);
+      opacity: 0.5;
+      transition: transform 0.08s;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a14; }
+    ::-webkit-scrollbar-thumb { background: #ff2f92; border-radius: 10px; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(rgba(255, 47, 146, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      background: rgba(3, 3, 12, 0.85);
+      backdrop-filter: blur(20px);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 47, 146, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(3, 3, 12, 0.95);
+      padding: 5px 0;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ffb3d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo i { background: none; color: #ff2f92; font-size: 2rem; }
+
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: #cbcbe3;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #ff2f92; text-shadow: 0 0 8px #ff2f92; }
+
+    .purchase-btn {
+      background: linear-gradient(105deg, #ff2f92, #ff69b4);
+      padding: 10px 32px;
+      border-radius: 60px;
+      font-weight: 800;
+      color: #000;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(255, 47, 146, 0.5);
+    }
+    .purchase-btn:hover { transform: scale(1.03); box-shadow: 0 15px 35px rgba(255, 47, 146, 0.8); }
+
+    .hero-section {
+      padding: 140px 0 60px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-section h1 {
+      font-size: 4.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ffb3d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      animation: fadeInUp 0.8s ease;
+    }
+    .price-card {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(255, 47, 146, 0.1), rgba(255, 105, 180, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: 80px;
+      padding: 16px 40px;
+      margin: 2rem 0;
+      border: 1px solid rgba(255, 47, 146, 0.5);
+      animation: float 4s ease-in-out infinite;
+    }
+    .price-card .amount {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #ff2f92;
+      letter-spacing: -0.02em;
+    }
+    .price-card .period {
+      font-size: 1.3rem;
+      color: #aaa;
+      margin-left: 8px;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .features {
+      padding: 40px 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-title span {
+      color: #ff2f92;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .feature-card {
+      background: rgba(18, 18, 30, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid rgba(255, 47, 146, 0.2);
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .feature-card:hover {
+      transform: translateY(-10px);
+      border-color: #ff2f92;
+      background: rgba(25, 25, 45, 0.85);
+      box-shadow: 0 25px 35px rgba(0,0,0,0.4);
+    }
+    .feature-card i {
+      font-size: 3rem;
+      color: #ff2f92;
+      margin-bottom: 1.2rem;
+    }
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .feature-card p {
+      color: #b0b0cc;
+      font-size: 0.95rem;
+    }
+
+    .payment-section {
+      background: rgba(12, 12, 28, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 47, 146, 0.3);
+      padding: 2.5rem;
+      margin: 2rem 0;
+      position: relative;
+      z-index: 2;
+    }
+    .payment-methods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .paypal-card, .crypto-card {
+      background: rgba(20, 20, 40, 0.5);
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      flex: 1;
+      min-width: 280px;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .paypal-card:hover, .crypto-card:hover {
+      background: rgba(30, 30, 50, 0.7);
+    }
+    .paypal-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #0070ba, #003087);
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s;
+      margin-top: 1rem;
+      border: none;
+      cursor: pointer;
+    }
+    .paypal-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,112,186,0.5);
+    }
+    .crypto-address {
+      background: #0a0a14;
+      padding: 10px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      word-break: break-all;
+      margin: 1rem 0;
+    }
+    .copy-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      padding: 6px 20px;
+      border-radius: 30px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .copy-btn:hover {
+      background: #ff2f92;
+      color: #000;
+    }
+
+    .trust-badge {
+      text-align: center;
+      margin: 2rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .trust-badge span {
+      background: rgba(255,255,255,0.05);
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+    }
+
+    footer {
+      background: #010007;
+      padding: 60px 0 30px;
+      border-top: 1px solid #ff2f9250;
+      margin-top: 60px;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    @media (max-width: 1100px) {
+      .container { padding: 0 30px; }
+      .hero-section h1 { font-size: 3rem; }
+    }
+    @media (max-width: 768px) {
+      .hero-section h1 { font-size: 2.2rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header id="mainHeader">
+  <div class="container">
+    <div class="header-content">
+      <a href="index.html" class="logo"><i class="fas fa-dragon"></i> 0nly<span>Leaks</span></a>
+      <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="index.html#pricing">PRICING</a>
+        <a href="leaks.html">LEAKS</a>
+        <a href="donations.html">DONATIONS</a>
+      </div>
+      <a href="index.html#pricing" class="purchase-btn"><i class="fas fa-gem"></i> UNLOCK VAULT</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero-section">
+    <div class="container">
+      <h1>Basic Pass</h1>
+      <div class="price-card">
+        <span class="amount">$15</span> <span class="period">/ month</span>
+      </div>
+      <p style="max-width: 650px; margin: 0 auto; color: #acaccc;">Full access to the premium vault. Cancel anytime – no questions asked.</p>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="container">
+      <div class="section-title">What's <span>included</span></div>
+      <div class="feature-grid">
+        <div class="feature-card"><i class="fab fa-discord"></i><h3>Full Discord/Telegram</h3><p>Instant access to private channels, support, and community.</p></div>
+        <div class="feature-card"><i class="fas fa-folder-plus"></i><h3>30+ New Folders Daily</h3><p>Fresh content added every single day – never miss out.</p></div>
+        <div class="feature-card"><i class="fas fa-photo-video"></i><h3>OnlyFans & Dropchat</h3><p>Full archives of top creators, organized and ready.</p></div>
+        <div class="feature-card"><i class="fas fa-user-astronaut"></i><h3>Model Requests</h3><p>Request specific models – response within 48h.</p></div>
+        <div class="feature-card"><i class="fas fa-download"></i><h3>Standard Quality + Early Access</h3><p>Get content before public releases.</p></div>
+        <div class="feature-card"><i class="fas fa-headset"></i><h3>24/7 Priority Support</h3><p>Helpdesk via Discord and Telegram.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="payment-section">
+      <div style="text-align: center;">
+        <h3 style="margin-bottom: 0.5rem;">🚀 Choose your payment method</h3>
+        <p style="color: #aaa; margin-bottom: 2rem;">100% anonymous – we don't track or store your personal info.</p>
+      </div>
+      <div class="payment-methods">
+        <!-- PayPal - opens in SAME TAB (target="_self" added) -->
+        <div class="paypal-card">
+          <i class="fab fa-paypal" style="font-size: 2.5rem; color: #0070ba;"></i>
+          <h4 style="margin: 1rem 0;">PayPal</h4>
+          <form action="https://upgrade.chat/1585798239796338821" method="post" target="_self">
+            <input type="hidden" name="hosted_button_id" value="YOUR_PAYPAL_BUTTON_ID" />
+            <button type="submit" class="paypal-button" data-goatcounter-click="buy-basic-pass/paypal"><i class="fab fa-paypal"></i> Pay with PayPal</button>
+          </form>
+          <p style="font-size: 0.75rem; margin-top: 1rem;">Quick, secure, anonymous. Stays in this tab.</p>
+        </div>
+
+        <!-- Crypto -->
+        <div class="crypto-card">
+          <i class="fab fa-bitcoin" style="font-size: 2.5rem; color: #f7931a;"></i>
+          <h4 style="margin: 1rem 0;">Cryptocurrency</h4>
+          <div class="crypto-address" id="btcAddr">bc1qqdh7fwv5cxuujaqt95mwkdgjvv3t43688gv3yx</div>
+          <button class="copy-btn" data-clipboard="btcAddr" data-goatcounter-click="buy-basic-pass/crypto-btc">📋 Copy BTC Address</button>
+          <div class="crypto-address" id="ethAddr" style="margin-top: 1rem;">0x8aA64A471297255EcdA332831C26d3281EFcDc9c</div>
+          <button class="copy-btn" data-clipboard="ethAddr" data-goatcounter-click="buy-basic-pass/crypto-eth">📋 Copy ETH Address</button>
+          <div class="crypto-address" id="usdtAddr" style="margin-top: 1rem;">TDDaVJS2gbMskaATWm5e5uhsWj4jgaLGW1</div>
+          <button class="copy-btn" data-clipboard="usdtAddr" data-goatcounter-click="buy-basic-pass/crypto-usdt">📋 Copy USDT (TRC20)</button>
+          <p style="font-size: 0.75rem; margin-top: 1rem;">Send the exact amount, then contact us on Discord/Telegram for instant activation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-badge">
+      <span><i class="fas fa-lock"></i> 100% Anonymous</span>
+      <span><i class="fas fa-credit-card"></i> Secure Payments</span>
+      <span><i class="fas fa-clock"></i> Instant Access</span>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3><i class="fas fa-folder-open"></i> 0nlyLeaks</h3><p>5,000+ creators, 500GB+, updated hourly.</p></div>
+      <div><h4>Quick</h4><a href="index.html" style="display:block; color:#ccc;">Home</a><a href="index.html#pricing" style="display:block; color:#ccc;">Pricing</a><a href="leaks.html" style="display:block; color:#ccc;">Leaks</a></div>
+      <div><h4>Support</h4><a href="#" style="color:#ccc;">Discord</a><a href="#" style="color:#ccc;">Telegram</a></div>
+    </div>
+    <div class="copyright" style="text-align:center; margin-top: 3rem;">© 2025 0nlyLeaks – All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script>
+  const cursor = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+  });
+
+  $(window).scroll(function() {
+    if ($(this).scrollTop() > 50) $('#mainHeader').addClass('scrolled');
+    else $('#mainHeader').removeClass('scrolled');
+  });
+
+  // Copy crypto addresses
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-clipboard');
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text);
+      const original = btn.innerText;
+      btn.innerText = '✓ Copied!';
+      setTimeout(() => btn.innerText = original, 1500);
+    });
+  });
+</script>
+
+<!-- ===== GOATCOUNTER ANALYTICS ===== -->
+<!-- ⚠️ Replace "0nlyleaks" with YOUR actual GoatCounter site code if different -->
+<script data-goatcounter="https://0nlyleaks.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>0nlyLeaks | Ultimate Content Vault</title>
+  <meta name="description" content="5,000+ models, 500GB+ exclusive content, daily updates, lifetime access. Join 100k+ VIP members." />
+
+  <!-- ===== FAVICON (taskbar / tab icon) ===== -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303030c'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff2f92'%3E0L%3C/text%3E%3C/svg%3E">
+  <link rel="alternate icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <!-- ===== ADCASH (placed as high as possible in <head>) ===== -->
+  <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+  <script type="text/javascript">
+    aclib.runAutoTag({
+      zoneId: 'uftqk1obnn',
+    });
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #03030c;
+      color: #f0f0f5;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    .cursor-glow {
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, #ff2f92, transparent 70%);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      filter: blur(8px);
+      opacity: 0.5;
+      transition: transform 0.08s;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a14; }
+    ::-webkit-scrollbar-thumb { background: #ff2f92; border-radius: 10px; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    header {
+      background: rgba(3, 3, 12, 0.85);
+      backdrop-filter: blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 47, 146, 0.4);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ffb3d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo i { background: none; color: #ff2f92; font-size: 2.2rem; }
+
+    .nav-links { display: flex; gap: 2.2rem; }
+    .nav-links a { 
+      color: #cbcbe3; 
+      text-decoration: none; 
+      font-weight: 600; 
+      transition: 0.2s; 
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active { 
+      color: #ff2f92; 
+      text-shadow: 0 0 8px #ff2f92; 
+    }
+
+    .purchase-btn {
+      background: linear-gradient(105deg, #ff2f92, #ff69b4);
+      padding: 12px 36px;
+      border-radius: 60px;
+      font-weight: 800;
+      color: #000;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(255, 47, 146, 0.5);
+    }
+    .purchase-btn:hover { transform: scale(1.03); box-shadow: 0 15px 35px rgba(255, 47, 146, 0.8); }
+
+    .hero {
+      padding: 100px 0 140px;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero-bg {
+      position: absolute;
+      top: -30%;
+      left: -20%;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle at 70% 30%, rgba(255, 47, 146, 0.2), transparent 70%);
+      filter: blur(90px);
+      z-index: -1;
+    }
+    .hero-container {
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+    .hero-content { flex: 1.2; }
+    .hero h1 {
+      font-size: 5.6rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.8rem;
+    }
+    .hero h1 span { background: linear-gradient(135deg, #ff2f92, #ff9acb); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-subtitle {
+      font-size: 1.4rem;
+      color: #c0c0e0;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 4rem;
+      margin: 2.5rem 0 2.5rem;
+    }
+    .stat-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #ff2f92;
+      line-height: 1;
+    }
+    .cta-button {
+      background: linear-gradient(105deg, #ff2f92, #ff69b4);
+      padding: 1.2rem 3.2rem;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #000;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+      box-shadow: 0 20px 40px rgba(255, 47, 146, 0.5);
+    }
+    .cta-button:hover { transform: translateY(-8px); box-shadow: 0 30px 55px rgba(255, 47, 146, 0.7); }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .image-3d {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      animation: float3d 6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    .image-3d img {
+      width: 100%;
+      filter: drop-shadow(0 0 40px rgba(255, 47, 146, 0.7));
+      border-radius: 48px;
+      transition: all 0.4s;
+    }
+    .image-3d:hover img { transform: scale(1.02) rotateY(2deg); }
+    .glow-orb {
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(circle, rgba(255, 47, 146, 0.5), transparent);
+      filter: blur(40px);
+      z-index: -1;
+      border-radius: 50%;
+      animation: pulseGlow 3s infinite alternate;
+    }
+    @keyframes float3d { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+    @keyframes pulseGlow { 0% { opacity: 0.5; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.1); } }
+
+    .discord-widget {
+      margin-top: 45px;
+      background: linear-gradient(135deg, #1e1a3a, #0d0b1a);
+      backdrop-filter: blur(16px);
+      border-radius: 48px;
+      border: 2px solid rgba(88, 101, 242, 0.7);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      transition: all 0.3s;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.5);
+      gap: 30px;
+    }
+    .discord-widget:hover { border-color: #ff2f92; transform: scale(1.01); }
+    .discord-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex: 2;
+    }
+    .discord-icon-large {
+      background: #5865f2;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      box-shadow: 0 0 20px #5865f2;
+    }
+    .discord-info-widget h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .discord-info-widget p {
+      margin-bottom: 8px;
+    }
+    .online-status {
+      background: #23a55a;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .join-discord-button {
+      background: #5865f2;
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 800;
+      text-decoration: none;
+      color: white;
+      font-size: 1.2rem;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .join-discord-button:hover { background: #4752c4; transform: scale(1.03); }
+
+    .pricing { padding: 120px 0; background: #020208; }
+    .section-title {
+      font-size: 3.8rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+    .section-title span { color: #ff2f92; }
+    .section-subtitle {
+      text-align: center;
+      color: #aaaac5;
+      max-width: 750px;
+      margin: 1rem auto 3rem;
+      font-size: 1.2rem;
+    }
+    .plans-container {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .plan {
+      background: rgba(12, 12, 28, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 2.5rem;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(255, 47, 146, 0.3);
+      flex: 1;
+      min-width: 280px;
+    }
+    .plan:hover { transform: translateY(-20px); border-color: #ff2f92; box-shadow: 0 40px 60px rgba(0,0,0,0.8); }
+    .plan.popular { border: 2px solid #ff2f92; background: linear-gradient(145deg, #1a1025, #0b0b18); }
+    .plan.free-tier { border: 1px solid #4a4a6a; background: rgba(10,10,20,0.9); }
+    .popular-badge { background: #ff2f92; width: fit-content; margin: -48px auto 0; padding: 6px 28px; border-radius: 60px; font-weight: 800; color: #000; }
+    .price { font-size: 3rem; font-weight: 800; margin: 1rem 0; }
+    .price span { font-size: 1.2rem; font-weight: 500; color: #aaa; }
+    .plan-features li { list-style: none; display: flex; gap: 14px; margin-bottom: 16px; align-items: center; font-size: 1rem; }
+    .plan-features li i { color: #ff2f92; width: 24px; font-size: 1.2rem; }
+    .plan-button { display: block; background: linear-gradient(105deg, #ff2f92, #ff69b4); text-align: center; padding: 16px; border-radius: 60px; font-weight: 800; text-decoration: none; color: #000; margin-top: 2rem; transition: 0.2s; }
+    .plan-button-free { background: #2a2a3c; color: white; }
+    .plan-button:hover { filter: brightness(1.05); transform: scale(0.98); }
+
+    .community {
+      padding: 120px 0;
+      background: radial-gradient(circle at 30% 10%, #0d0718, #010002);
+    }
+    .community-content { text-align: center; max-width: 1100px; margin: auto; }
+    .community-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3.5rem;
+      flex-wrap: wrap;
+      margin: 3rem 0;
+    }
+    .community-stat {
+      background: rgba(15, 15, 40, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 1.8rem 2.5rem;
+      min-width: 180px;
+    }
+    .community-stat-number { font-size: 3rem; font-weight: 800; color: #ff2f92; }
+
+    .categories-row {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin: 40px 0 30px;
+    }
+    .category-card {
+      background: rgba(20, 20, 40, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 22px 20px;
+      width: 200px;
+      text-align: center;
+      border: 1px solid rgba(255, 47, 146, 0.3);
+      transition: all 0.3s ease;
+    }
+    .category-card:hover {
+      transform: translateY(-6px);
+      border-color: #ff2f92;
+      background: rgba(35, 35, 60, 0.85);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    }
+    .category-icon {
+      font-size: 2.5rem;
+      color: #ff2f92;
+      margin-bottom: 15px;
+    }
+    .category-card h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .category-card p {
+      font-size: 0.8rem;
+      color: #b0b0cc;
+    }
+
+    .social-buttons {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .social-btn {
+      padding: 14px 34px;
+      border-radius: 60px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .telegram-btn { background: linear-gradient(105deg, #0088cc, #006699); color: white; }
+    .discord-btn { background: #5865f2; color: white; }
+
+    .faq { padding: 110px 0; background: #020006; }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .faq-item {
+      background: rgba(18, 18, 35, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      padding: 2rem;
+    }
+    .faq-item h4 { color: #ff2f92; font-size: 1.4rem; margin-bottom: 1rem; }
+
+    footer {
+      background: #010007;
+      padding: 70px 0 40px;
+      border-top: 1px solid #ff2f9250;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 3rem;
+    }
+    @media (max-width: 1100px) {
+      .container { padding: 0 30px; }
+      .hero h1 { font-size: 3.5rem; }
+      .hero-container { flex-direction: column; text-align: center; }
+      .hero-stats { justify-content: center; }
+      .discord-widget { flex-direction: column; align-items: stretch; text-align: center; gap: 20px; }
+      .discord-left { flex-direction: column; text-align: center; }
+      .discord-info-widget h3 { white-space: normal; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    }
+    @media (max-width: 760px) {
+      .section-title { font-size: 2.3rem; }
+      .discord-info-widget h3 { font-size: 1.4rem; }
+      .category-card { width: 160px; padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header>
+  <div class="container">
+    <div class="header-content">
+      <a href="#" class="logo"><i class="fas fa-dragon"></i> 0nly<span>Leaks</span></a>
+      <div class="nav-links">
+        <a href="#">HOME</a>
+        <a href="#pricing">PRICING</a>
+        <a href="leaks.html">LEAKS</a>
+        <a href="donate.html">DONATIONS</a>
+      </div>
+      <a href="#pricing" class="purchase-btn"><i class="fas fa-gem"></i> UNLOCK VAULT</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div style="display:inline-block; background:#ff2f9215; padding:8px 28px; border-radius:60px; margin-bottom:20px;">
+            <i class="fas fa-database"></i> 5,000+ Models · 500GB+ Library
+          </div>
+          <h1>Enter the <span>Elite Vault</span><br>Never pay per creator again.</h1>
+          <p class="hero-subtitle">OnlyFans, Telegram, College – all in one premium archive. Daily drops, instant access, 100k+ community.</p>
+          <div class="hero-stats">
+            <div><div class="stat-number" id="statModels">0</div><div>Models</div></div>
+            <div><div class="stat-number" id="statGB">0</div><div>GB+ Content</div></div>
+            <div><div class="stat-number">⚡</div><div>Instant Delivery</div></div>
+          </div>
+          <a href="#pricing" class="cta-button"><i class="fas fa-crown"></i> BECOME VIP →</a>
+          
+          <div class="discord-widget">
+            <div class="discord-left">
+              <div class="discord-icon-large"><i class="fab fa-discord"></i></div>
+              <div class="discord-info-widget">
+                <h3><i class="fab fa-discord"></i> 0nlyLeaks Discord</h3>
+                <p>Official community · 24/7 leaks & requests</p>
+                <div class="online-status"><i class="fas fa-circle"></i> <span id="liveMemberCount">--</span> members online</div>
+              </div>
+            </div>
+            <a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer" class="join-discord-button"><i class="fab fa-discord"></i> JOIN SERVER →</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="image-3d">
+            <div class="glow-orb"></div>
+            <img src="65423581310e2018e009b8e5_glow.png" alt="0nlyLeaks glowing symbol" onerror="this.src='https://placehold.co/600x600/1e1e2f/ff2f92?text=VIP+GLOW'">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <h2 class="section-title">Choose your <span>access tier</span></h2>
+      <p class="section-subtitle">From free community access to lifetime premium vault – pick what suits you.</p>
+      <div class="plans-container">
+        <div class="plan free-tier">
+          <h3>Free Access</h3>
+          <div class="price">$0 <span>/ forever</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check-circle"></i> Limited Discord/Telegram access</li>
+            <li><i class="fas fa-folder-open"></i> 5 free folders weekly</li>
+            <li><i class="fas fa-ad"></i> Ad-supported content preview</li>
+            <li><i class="fas fa-comment"></i> Community chat access</li>
+            <li><i class="fas fa-hourglass-half"></i> Delayed model request queue</li>
+          </ul>
+          <a href="leaks.html" class="plan-button plan-button-free">Join Free →</a>
+        </div>
+        <div class="plan">
+          <h3>Basic Pass</h3>
+          <div class="price">$15 <span>/month</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check-circle"></i> Full Discord/Telegram Access</li>
+            <li><i class="fas fa-folder-plus"></i> 30+ new folders daily</li>
+            <li><i class="fas fa-photo-video"></i> OnlyFans & Dropchat packs</li>
+            <li><i class="fas fa-user-astronaut"></i> Model requests within 48h</li>
+            <li><i class="fas fa-download"></i> Standard quality + early access</li>
+          </ul>
+          <a href="basic-pass.html" class="plan-button">Get Basic →</a>
+        </div>
+        <div class="plan popular">
+          <div class="popular-badge">🔥 MOST POPULAR</div>
+          <h3>Ultimate Vault</h3>
+          <div class="price">$49.95 <span>lifetime</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-infinity"></i> Lifetime full access (no recurring)</li>
+            <li><i class="fas fa-chart-line"></i> 100+ new folders daily</li>
+            <li><i class="fas fa-globe"></i> OnlyFans + Telegram + College + More</li>
+            <li><i class="fas fa-gem"></i> Priority model requests & rare archives</li>
+            <li><i class="fas fa-video"></i> 6,000+ premium videos & 4K content</li>
+            <li><i class="fas fa-sync-alt"></i> Real-time updated links + mega packs</li>
+          </ul>
+          <a href="ultimate.html" class="plan-button">Claim Lifetime →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="community" class="community">
+    <div class="container">
+      <div class="community-content">
+        <h2 class="section-title"><span>100k+</span> members · <span>active</span> everyday</h2>
+        <p class="section-subtitle">Join the largest content archive community – request models, chat, get early leaks.</p>
+        <div class="community-stats">
+          <div class="community-stat"><div class="community-stat-number" id="totalMembers">0</div><div>Total Users</div></div>
+          <div class="community-stat"><div class="community-stat-number" id="starRating">4.97</div><div>★ User Rating</div></div>
+          <div class="community-stat"><div class="community-stat-number">24/7</div><div>Content Drops</div></div>
+        </div>
+
+        <div class="categories-row">
+          <div class="category-card">
+            <i class="fas fa-crown category-icon"></i>
+            <h4>OnlyFans</h4>
+            <p>Full archives from 5,000+ creators</p>
+          </div>
+          <div class="category-card">
+            <i class="fab fa-telegram category-icon"></i>
+            <h4>Telegram</h4>
+            <p>Exclusive channels & group content</p>
+          </div>
+          <div class="category-card">
+            <i class="fas fa-graduation-cap category-icon"></i>
+            <h4>College</h4>
+            <p>Student leaks & campus content</p>
+          </div>
+          <div class="category-card">
+            <i class="fas fa-folder-open category-icon"></i>
+            <h4>Mega Packs</h4>
+            <p>500GB+ organized by model</p>
+          </div>
+        </div>
+
+        <div class="social-buttons">
+          <a href="#" class="social-btn telegram-btn"><i class="fab fa-telegram"></i> Telegram Hub</a>
+          <a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer" class="social-btn discord-btn"><i class="fab fa-discord"></i> Discord Vault</a>
+        </div>
+        <p style="margin-top: 40px; opacity: 0.7;"><i class="fas fa-shield-alt"></i> VIP members enjoy zero ads, priority support, and full archive access.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+      <div class="faq-grid">
+        <div class="faq-item"><h4>⚡ How fast after purchase?</h4><p>Instant – you’ll get Discord & Telegram invite links immediately after payment.</p></div>
+        <div class="faq-item"><h4>💳 Accepted payments?</h4><p>All major cards, crypto (BTC/ETH), PayPal, and many anonymous methods.</p></div>
+        <div class="faq-item"><h4>🔄 Can I cancel monthly?</h4><p>Yes – cancel anytime. Lifetime plan is a one-time payment, no hidden fees.</p></div>
+        <div class="faq-item"><h4>📁 How often new content?</h4><p>Ultimate: 100+ folders daily. Basic: 30+ daily – always fresh.</p></div>
+        <div class="faq-item"><h4>🎯 Model requests?</h4><p>Both paid plans include requests; Ultimate gets VIP priority and access to rare content.</p></div>
+        <div class="faq-item"><h4>🚫 Ads?</h4><p>Zero ads for all VIP members. Free tier has minimal ads to support the platform.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3><i class="fas fa-folder-open"></i> 0nlyLeaks</h3><p style="max-width: 280px; color:#aaa;">The ultimate content archive – 5,000+ creators, 500GB+, updated hourly.</p></div>
+      <div><h4>Quick</h4><a href="#" style="display:block; color:#ccc;">Home</a><a href="#pricing" style="display:block; color:#ccc;">Pricing</a><a href="leaks.html" style="display:block; color:#ccc;">Leaks</a><a href="donate.html" style="display:block; color:#ccc;">Donations</a></div>
+      <div><h4>Support</h4><a href="#" style="color:#ccc;">24/7 Telegram</a><a href="https://discord.gg/xV7u4vjqQS" target="_blank" rel="noopener noreferrer" style="color:#ccc;">Discord Support</a><a href="#" style="color:#ccc;">Refund Policy</a></div>
+    </div>
+    <div class="copyright" style="text-align:center; padding-top: 3rem; border-top:1px solid #222; margin-top:2rem;">© 2025 0nlyLeaks – Premium content vault. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+  });
+  
+  const counters = [
+    { id: 'statModels', target: 5000, suffix: '+' },
+    { id: 'statGB', target: 500, suffix: 'GB+' },
+    { id: 'totalMembers', target: 100000, suffix: '+' }
+  ];
+  let counted = false;
+  function startCounters() {
+    if (counted) return;
+    counted = true;
+    counters.forEach(c => {
+      const el = document.getElementById(c.id);
+      if (!el) return;
+      let current = 0;
+      const step = Math.ceil(c.target / 70);
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= c.target) {
+          el.innerText = c.target.toLocaleString() + (c.suffix || '');
+          clearInterval(interval);
+        } else {
+          el.innerText = current.toLocaleString() + (c.suffix || '');
+        }
+      }, 25);
+    });
+    const ratingEl = document.getElementById('starRating');
+    if(ratingEl) ratingEl.innerText = '4.97';
+  }
+  
+  const heroObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) startCounters();
+  }, { threshold: 0.3 });
+  heroObs.observe(document.querySelector('.hero'));
+
+  const SERVER_ID = '1488611656706818079';
+  const memberSpan = document.getElementById('liveMemberCount');
+  async function updateDiscordCount() {
+    if (!memberSpan) return;
+    try {
+      const response = await fetch(`https://discord.com/api/guilds/${SERVER_ID}/widget.json`);
+      if (!response.ok) throw new Error('Widget not enabled');
+      const data = await response.json();
+      const onlineCount = data.members ? data.members.length : 0;
+      memberSpan.innerText = onlineCount;
+    } catch (error) {
+      console.warn('Discord fetch error:', error);
+      memberSpan.innerText = '?';
+    }
+  }
+  updateDiscordCount();
+  setInterval(updateDiscordCount, 30000);
+</script>
+</body>
+</html>

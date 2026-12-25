@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>0nlyLeaks | Support the Vault</title>
+  <meta name="description" content="Support 0nlyLeaks – keep the content flowing. 100% anonymous." />
+
+  <!-- ===== FAVICON (taskbar / tab icon) ===== -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303030c'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23ff2f92'%3E0L%3C/text%3E%3C/svg%3E">
+  <link rel="alternate icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <!-- ===== ADCASH (placed as high as possible in <head>) ===== -->
+  <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
+  <script type="text/javascript">
+    aclib.runAutoTag({
+      zoneId: 'uftqk1obnn',
+    });
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #03030c;
+      color: #f0f0f5;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 47, 146, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    main, header, footer { position: relative; z-index: 1; }
+
+    .cursor-glow {
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, #ff2f92, transparent 70%);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      filter: blur(8px);
+      opacity: 0.5;
+      transition: transform 0.08s;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a14; }
+    ::-webkit-scrollbar-thumb { background: #ff2f92; border-radius: 10px; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* ---------- SCROLL PROGRESS ---------- */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #ff2f92, #ff69b4);
+      z-index: 1000;
+      transition: width 0.12s linear;
+      box-shadow: 0 0 12px #ff2f92;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: rgba(3, 3, 12, 0.85);
+      backdrop-filter: blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 47, 146, 0.4);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ffb3d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo i { background: none; color: #ff2f92; font-size: 2.2rem; }
+
+    .nav-links { display: flex; gap: 2.2rem; }
+    .nav-links a { 
+      color: #cbcbe3; 
+      text-decoration: none; 
+      font-weight: 600; 
+      transition: 0.2s; 
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active { 
+      color: #ff2f92; 
+      text-shadow: 0 0 8px #ff2f92; 
+    }
+
+    .purchase-btn {
+      background: linear-gradient(105deg, #ff2f92, #ff69b4);
+      padding: 12px 36px;
+      border-radius: 60px;
+      font-weight: 800;
+      color: #000;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(255, 47, 146, 0.5);
+    }
+    .purchase-btn:hover { transform: scale(1.03); box-shadow: 0 15px 35px rgba(255, 47, 146, 0.8); }
+
+    /* ---------- HERO ---------- */
+    .donation-hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .donation-hero::before,
+    .donation-hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .donation-hero::before {
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(255, 47, 146, 0.16), transparent 70%);
+    }
+    .donation-hero::after {
+      bottom: -60%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 105, 180, 0.08), transparent 70%);
+      animation: floatOrb 14s ease-in-out infinite;
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-30px, -40px); }
+    }
+
+    .hero-icon {
+      font-size: 4.4rem;
+      color: #ff2f92;
+      text-shadow: 0 0 50px rgba(255, 47, 146, 0.9);
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: heartBeat 2.2s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15%  { transform: scale(1.12); }
+      30%  { transform: scale(1); }
+      45%  { transform: scale(1.08); }
+      60%  { transform: scale(1); }
+    }
+    .donation-hero h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ffb3d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+      line-height: 1.1;
+    }
+    .donation-hero .hero-subtitle {
+      color: #acaccc;
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.15rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 47, 146, 0.08);
+      border: 1px solid rgba(255, 47, 146, 0.25);
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbcbe3;
+      backdrop-filter: blur(6px);
+      transition: all 0.25s;
+    }
+    .hero-badge:hover {
+      background: rgba(255, 47, 146, 0.16);
+      border-color: #ff2f92;
+      transform: translateY(-2px);
+    }
+    .hero-badge i { color: #ff2f92; font-size: 0.85rem; }
+
+    /* ---------- SECTION HEADINGS ---------- */
+    .section-heading {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 0.4rem;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .section-heading .accent { color: #ff2f92; }
+    .section-heading i {
+      color: #ff2f92;
+      margin-right: 10px;
+      font-size: 1.8rem;
+      vertical-align: middle;
+    }
+    .section-sub {
+      text-align: center;
+      color: #acaccc;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ---------- MILESTONE CARD ---------- */
+    .milestone-card {
+      background: rgba(18, 18, 30, 0.62);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 47, 146, 0.4);
+      padding: 2.2rem 2rem 2.4rem;
+      margin: 10px auto 60px;
+      max-width: 880px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+    .milestone-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 47, 146, 0.1), transparent 60%);
+      animation: rotateGlow 18s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .milestone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 2;
+    }
+    .milestone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 47, 146, 0.12);
+      border: 1px solid rgba(255, 47, 146, 0.35);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffb3d0;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .milestone-badge i {
+      color: #ff2f92;
+      animation: spin 4s linear infinite;
+      font-size: 0.8rem;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .milestone-last-updated {
+      font-size: 0.74rem;
+      color: #8888aa;
+      font-weight: 600;
+    }
+    .milestone-last-updated span {
+      color: #cbcbe3;
+      font-weight: 700;
+    }
+
+    .milestone-stats {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .milestone-stats h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #ff2f92;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .milestone-amount {
+      font-size: 4.4rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin: 0.4rem 0 0.2rem;
+      letter-spacing: -2.5px;
+      text-shadow: 0 0 40px rgba(255, 47, 146, 0.4);
+      font-variant-numeric: tabular-nums;
+    }
+    .milestone-goal-inline {
+      font-size: 1.05rem;
+      color: #acaccc;
+      margin-bottom: 1.8rem;
+      display: block;
+    }
+    .milestone-goal-inline strong {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 1.4rem 0 0.6rem;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 22px;
+      background: rgba(255, 47, 146, 0.08);
+      border-radius: 50px;
+      border: 1px solid rgba(255, 47, 146, 0.22);
+      position: relative;
+      overflow: visible;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff2f92, #ff69b4);
+      border-radius: 50px;
+      transition: width 2s cubic-bezier(0.2, 0.9, 0.4, 1);
+      position: relative;
+      box-shadow: 0 0 18px rgba(255, 47, 146, 0.7);
+      min-width: 10px;
+    }
+    .progress-fill::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: shimmer 2.2s infinite;
+      border-radius: 50px;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 16px #ff2f92, 0 0 4px #fff;
+      animation: pulseDot 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(-50%) scale(1.25); }
+    }
+    .progress-marker {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .progress-marker::after {
+      content: attr(data-label);
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.58rem;
+      color: #666;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .progress-percent {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ff2f92;
+      min-width: 62px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .milestone-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 0.8rem;
+      font-size: 0.86rem;
+      color: #aaaac5;
+      background: rgba(255, 47, 146, 0.06);
+      border: 1px solid rgba(255, 47, 146, 0.18);
+      padding: 8px 18px;
+      border-radius: 30px;
+    }
+    .milestone-next i { color: #ff2f92; }
+    .milestone-next strong { color: #fff; font-weight: 800; }
+    .milestone-next .remaining { color: #ffb3d0; }
+
+    /* ---------- DROP TARGETS ---------- */
+    .drop-targets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 1.6rem;
+    }
+    .drop-target {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 47, 146, 0.18);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8888aa;
+      transition: all 0.25s;
+    }
+    .drop-target .target-amount { color: #cbcbe3; }
+    .drop-target .target-drop {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.8;
+    }
+    .drop-target.reached {
+      border-color: rgba(35, 165, 90, 0.5);
+      background: rgba(35, 165, 90, 0.12);
+      color: #23a55a;
+    }
+    .drop-target.reached .target-amount { color: #fff; }
+    .drop-target.reached .target-drop { color: #23a55a; opacity: 1; }
+    .drop-target.next {
+      border-color: #ff2f92;
+      background: rgba(255, 47, 146, 0.15);
+      color: #ffb3d0;
+      animation: pulseBorder 1.8s infinite;
+    }
+    .drop-target.next .target-amount { color: #fff; }
+    .drop-target.next .target-drop { color: #ffb3d0; opacity: 1; }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 47, 146, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 47, 146, 0); }
+    }
+    .drop-targets-note {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: #8888aa;
+    }
+    .drop-targets-note i { color: #ff2f92; margin-right: 6px; }
+
+    .milestone-donors {
+      font-size: 0.95rem;
+      color: #aaaac5;
+      margin-top: 1rem;
+    }
+    .milestone-donors i {
+      color: #ff2f92;
+      margin-right: 6px;
+    }
+    .milestone-donors strong {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    /* ---------- HOW IT WORKS ---------- */
+    .steps-section {
+      margin: 60px 0;
+    }
+    .steps-grid {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+    .step-card {
+      flex: 1;
+      min-width: 220px;
+      max-width: 300px;
+      background: rgba(18, 18, 30, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 28px 22px;
+      border: 1px solid rgba(255, 47, 146, 0.2);
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .step-card:hover {
+      transform: translateY(-6px);
+      border-color: #ff2f92;
+      background: rgba(25, 25, 45, 0.85);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+    }
+    .step-number {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #ff2f92;
+      background: rgba(255, 47, 146, 0.12);
+      border: 1px solid rgba(255, 47, 146, 0.3);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-icon {
+      font-size: 2.2rem;
+      color: #ff2f92;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    .step-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      font-size: 0.85rem;
+      color: #b0b0cc;
+      line-height: 1.5;
+    }
+    .step-connector {
+      display: flex;
+      align-items: center;
+      color: rgba(255, 47, 146, 0.4);
+      font-size: 1.2rem;
+    }
+
+    /* ---------- AMOUNT SELECTOR ---------- */
+    .amount-section {
+      margin: 60px 0;
+      text-align: center;
+    }
+    .amount-selector {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .amount-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 47, 146, 0.3);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 60px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      position: relative;
+    }
+    .amount-btn:hover {
+      background: rgba(255, 47, 146, 0.15);
+      border-color: #ff2f92;
+      transform: translateY(-2px);
+    }
+    .amount-btn.active {
+      background: linear-gradient(105deg, #ff2f92, #ff69b4);
+      border-color: #ff2f92;
+      color: #000;
+      box-shadow: 0 8px 24px rgba(255, 47, 146, 0.55);
+    }
+    .amount-btn .amount-badge {
+      display: inline-block;
+      background: #000;
+      color: #ff2f92;
+      font-size: 0.58rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      vertical-align: middle;
+    }
+    .amount-btn.active .amount-badge {
+      background: #000;
+      color: #ff69b4;
+    }
+    .amount-custom-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 47, 146, 0.3);
+      border-radius: 60px;
+      padding: 0 22px;
+      transition: all 0.2s;
+    }
+    .amount-custom-wrap:focus-within {
+      border-color: #ff2f92;
+      box-shadow: 0 0 0 3px rgba(255, 47, 146, 0.18);
+    }
+    .amount-custom-wrap span {
+      color: #ff2f92;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-right: 4px;
+    }
+    .amount-custom-wrap input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 0;
+      width: 110px;
+      outline: none;
+    }
+    .amount-custom-wrap input::placeholder {
+      color: #666;
+      font-weight: 500;
+    }
+    .amount-custom-wrap input::-webkit-outer-spin-button,
+    .amount-custom-wrap input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .amount-custom-wrap input[type=number] {
+      -moz-appearance: textfield;
+      -webkit-appearance: textfield;
+      appearance: textfield;
+    }
+    .amount-summary {
+      display: inline-block;
+      padding: 14px 28px;
+      background: rgba(255, 47, 146, 0.08);
+      border: 1px solid rgba(255, 47, 146, 0.25);
+      border-radius: 60px;
+      font-size: 0.95rem;
+      color: #cbcbe3;
+      transition: all 0.3s;
+      max-width: 100%;
+    }
+    .amount-summary strong {
+      color: #ff2f92;
+      font-weight: 800;
+    }
+
+    /* ---------- PAYMENT SECTION ---------- */
+    .payment-section {
+      margin: 60px 0;
+    }
+    .crypto-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .crypto-card {
+      background: rgba(20, 20, 40, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 28px 24px;
+      width: 280px;
+      text-align: center;
+      border: 1px solid rgba(255, 47, 146, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .crypto-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ff2f92, transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .crypto-card:hover {
+      transform: translateY(-8px);
+      border-color: #ff2f92;
+      background: rgba(35, 35, 60, 0.85);
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5);
+    }
+    .crypto-card:hover::before { opacity: 1; }
+    .crypto-icon {
+      font-size: 3.2rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .crypto-card:nth-child(1) .crypto-icon { color: #f7931a; }
+    .crypto-card:nth-child(2) .crypto-icon { color: #627eea; }
+    .crypto-card:nth-child(3) .crypto-icon { color: #26a17b; }
+    .crypto-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .crypto-address {
+      background: #0a0a14;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 0.72rem;
+      word-break: break-all;
+      margin: 12px 0;
+      color: #aaa;
+      font-family: 'Courier New', monospace;
+      border: 1px solid rgba(255, 47, 146, 0.15);
+      transition: all 0.2s;
+      line-height: 1.4;
+    }
+    .crypto-card:hover .crypto-address {
+      border-color: rgba(255, 47, 146, 0.4);
+      color: #d0d0e0;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 9px 22px;
+      border-radius: 30px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-btn:hover {
+      background: #ff2f92;
+      border-color: #ff2f92;
+      color: #000;
+      transform: scale(1.03);
+    }
+    .copy-btn.copied {
+      background: #23a55a;
+      border-color: #23a55a;
+      color: #fff;
+    }
+
+    /* PayPal */
+    .paypal-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: linear-gradient(135deg, rgba(0, 112, 186, 0.15), rgba(0, 48, 135, 0.08));
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+      border: 1px solid rgba(0, 112, 186, 0.4);
+      padding: 24px 32px;
+      flex-wrap: wrap;
+      transition: all 0.3s;
+    }
+    .paypal-card:hover {
+      border-color: rgba(0, 112, 186, 0.8);
+      box-shadow: 0 15px 40px rgba(0, 112, 186, 0.25);
+    }
+    .paypal-card-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 2;
+      min-width: 240px;
+    }
+    .paypal-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0070ba, #003087);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0, 112, 186, 0.6);
+      flex-shrink: 0;
+    }
+    .paypal-card-left h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .paypal-card-left p {
+      font-size: 0.85rem;
+      color: #b0b0cc;
+    }
+    .paypal-custom-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #0070ba, #003087);
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(0, 112, 186, 0.4);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .paypal-custom-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 32px rgba(0, 112, 186, 0.6);
+    }
+    .paypal-note {
+      text-align: center;
+      font-size: 0.8rem;
+      margin-top: 14px;
+      opacity: 0.65;
+      color: #acaccc;
+    }
+
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 18px;
+      border-radius: 40px;
+      font-size: 0.78rem;
+      color: #b0b0cc;
+      font-weight: 600;
+    }
+    .trust-item i { color: #23a55a; font-size: 0.85rem; }
+
+    /* ---------- IMPACT SECTION ---------- */
+    .impact-section {
+      margin: 70px 0;
+    }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 34px auto 0;
+    }
+    .impact-card {
+      background: rgba(18, 18, 30, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      border: 1px solid rgba(255, 47, 146, 0.2);
+      transition: all 0.3s ease;
+    }
+    .impact-card:hover {
+      transform: translateY(-8px);
+      border-color: #ff2f92;
+      background: rgba(25, 25, 45, 0.85);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+    }
+    .impact-icon {
+      font-size: 2.4rem;
+      color: #ff2f92;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .impact-card h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .impact-card p {
+      font-size: 0.85rem;
+      color: #b0b0cc;
+      line-height: 1.5;
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq-section {
+      margin: 70px 0 40px;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 1000px;
+      margin: 34px auto 0;
+    }
+    .faq-item {
+      background: rgba(18, 18, 30, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 24px 26px;
+      border: 1px solid rgba(255, 47, 146, 0.15);
+      transition: all 0.25s ease;
+    }
+    .faq-item:hover {
+      border-color: rgba(255, 47, 146, 0.4);
+      background: rgba(25, 25, 45, 0.8);
+    }
+    .faq-item h4 {
+      color: #ff2f92;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .faq-item h4 i { font-size: 1rem; }
+    .faq-item p {
+      color: #b0b0cc;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* ---------- THANK YOU ---------- */
+    .thank-you {
+      text-align: center;
+      padding: 40px 20px 20px;
+      margin-top: 50px;
+      border-top: 1px solid rgba(255, 47, 146, 0.15);
+      color: #acaccc;
+      font-size: 0.95rem;
+    }
+    .thank-you i { color: #ff2f92; margin-right: 8px; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #010007;
+      padding: 70px 0 40px;
+      border-top: 1px solid #ff2f9250;
+      margin-top: 20px;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 3rem;
+    }
+
+    /* ---------- BACK TO TOP ---------- */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 46px;
+      height: 46px;
+      background: #ff2f92;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-size: 1.1rem;
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 47, 146, 0.5);
+    }
+    .back-to-top.active { opacity: 1; visibility: visible; }
+    .back-to-top:hover { transform: translateY(-3px); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1100px) {
+      .container { padding: 0 30px; }
+      .donation-hero h1 { font-size: 2.6rem; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .crypto-row { flex-direction: column; align-items: center; }
+      .crypto-card { width: 100%; max-width: 340px; }
+      .paypal-card { flex-direction: column; text-align: center; }
+      .paypal-card-left { flex-direction: column; text-align: center; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .step-connector { display: none; }
+      .steps-grid { flex-direction: column; align-items: center; }
+      .step-card { width: 100%; max-width: 400px; }
+    }
+    @media (max-width: 760px) {
+      .donation-hero h1 { font-size: 2.1rem; }
+      .milestone-amount { font-size: 3rem; }
+      .section-heading { font-size: 1.8rem; }
+      .hero-icon { font-size: 3.2rem; }
+      .milestone-card { padding: 1.8rem 1.4rem 2rem; }
+      .milestone-top { justify-content: center; }
+    }
+    @media (max-width: 560px) {
+      .impact-grid { grid-template-columns: 1fr; }
+      .amount-btn { padding: 12px 22px; font-size: 0.95rem; }
+      .amount-custom-wrap input { width: 80px; }
+      .milestone-amount { font-size: 2.4rem; letter-spacing: -1.5px; }
+      .progress-percent { font-size: 1.05rem; min-width: 46px; }
+      .progress-marker::after { display: none; }
+      .milestone-next { font-size: 0.76rem; padding: 6px 14px; }
+      .drop-target { font-size: 0.7rem; padding: 7px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header>
+  <div class="container">
+    <div class="header-content">
+      <a href="index.html" class="logo"><i class="fas fa-dragon"></i> 0nly<span>Leaks</span></a>
+      <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="index.html#pricing">PRICING</a>
+        <a href="leaks.html">LEAKS</a>
+        <a href="donate.html" class="active">DONATIONS</a>
+      </div>
+      <a href="index.html#pricing" class="purchase-btn"><i class="fas fa-gem"></i> UNLOCK VAULT</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="donation-hero">
+    <div class="container">
+      <div class="hero-icon" data-aos="zoom-in"><i class="fas fa-heart"></i></div>
+      <h1 data-aos="fade-down">Power the <span style="color:#ff2f92;">Vault</span></h1>
+      <p class="hero-subtitle" data-aos="fade-up">Your support keeps the archive growing. Every contribution helps us acquire new content and maintain lightning‑fast servers. No names, no tracking.</p>
+      <div class="hero-badges" data-aos="fade-up" data-aos-delay="100">
+        <span class="hero-badge"><i class="fas fa-lock"></i> 100% Anonymous</span>
+        <span class="hero-badge"><i class="fab fa-bitcoin"></i> Crypto + PayPal</span>
+        <span class="hero-badge"><i class="fas fa-bolt"></i> Instant Confirmation</span>
+        <span class="hero-badge"><i class="fas fa-sync-alt"></i> Progress updates every 24h</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- DROP FUND CARD -->
+    <div class="milestone-card" data-aos="fade-up">
+      <div class="milestone-top">
+        <div class="milestone-badge">
+          <i class="fas fa-sync-alt"></i> Updates every 24 hours
+        </div>
+        <div class="milestone-last-updated">
+          Last updated: <span id="lastUpdated">today</span>
+        </div>
+      </div>
+
+      <div class="milestone-stats">
+        <h3>✨ Drop Fund Progress ✨</h3>
+        <div class="milestone-amount" id="totalRaisedDisplay">$0</div>
+        <div class="milestone-goal-inline">of <strong>$500</strong> goal — reach a target and a new drop is released</div>
+
+        <div class="progress-row">
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-percent" id="progressPercent">0%</div>
+        </div>
+
+        <div class="milestone-next" id="nextMilestone">
+          <i class="fas fa-flag"></i> Next drop target: <strong>$50</strong>
+        </div>
+
+        <!-- Drop targets rendered by JS -->
+        <div class="drop-targets" id="dropTargets"></div>
+        <div class="drop-targets-note">
+          <i class="fas fa-gift"></i> Every target hit unlocks a fresh drop for everyone — no perks, just more content.
+        </div>
+
+        <div class="milestone-donors" id="donorCountDisplay">
+          <i class="fas fa-users"></i> <strong>...</strong> supporters
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps-section" data-aos="fade-up">
+      <h2 class="section-heading"><i class="fas fa-route"></i> How it <span class="accent">works</span></h2>
+      <p class="section-sub">Three simple steps — no account, no email, no trace.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon"><i class="fas fa-hand-pointer"></i></div>
+          <h4>Pick an amount</h4>
+          <p>Choose a preset or type your own — any amount helps.</p>
+        </div>
+        <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon"><i class="fas fa-paper-plane"></i></div>
+          <h4>Send payment</h4>
+          <p>Use any crypto address below or click PayPal. 100% anonymous.</p>
+        </div>
+        <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon"><i class="fas fa-box-open"></i></div>
+          <h4>New drop unlocks</h4>
+          <p>When a target is reached, we release a fresh drop for the whole community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AMOUNT SELECTOR -->
+    <section class="amount-section" data-aos="fade-up">
+      <h2 class="section-heading"><i class="fas fa-hand-holding-heart"></i> Choose your <span class="accent">contribution</span></h2>
+      <p class="section-sub">Pick a preset amount or enter your own — every dollar helps keep the vault alive.</p>
+
+      <div class="amount-selector" id="amountSelector">
+        <button type="button" class="amount-btn" data-amount="5">$5</button>
+        <button type="button" class="amount-btn active" data-amount="10">$10</button>
+        <button type="button" class="amount-btn" data-amount="25">$25<span class="amount-badge">Popular</span></button>
+        <button type="button" class="amount-btn" data-amount="50">$50</button>
+        <button type="button" class="amount-btn" data-amount="100">$100</button>
+        <div class="amount-custom-wrap">
+          <span>$</span>
+          <input type="number" id="customAmount" placeholder="Custom" min="1">
+        </div>
+      </div>
+
+      <div class="amount-summary" id="amountSummary">
+        You're contributing <strong>$10</strong> — send it to any crypto address below, or click PayPal and enter it there.
+      </div>
+    </section>
+
+    <!-- PAYMENT SECTION -->
+    <section class="payment-section" data-aos="fade-up">
+      <h2 class="section-heading"><i class="fas fa-wallet"></i> Payment <span class="accent">methods</span></h2>
+      <p class="section-sub">All payments are processed anonymously. We never store or track your personal info.</p>
+
+      <div class="crypto-row">
+        <div class="crypto-card">
+          <div class="crypto-icon"><i class="fab fa-bitcoin"></i></div>
+          <h3>Bitcoin (BTC)</h3>
+          <div class="crypto-address" id="btcAddr">bc1qqdh7fwv5cxuujaqt95mwkdgjvv3t43688gv3yx</div>
+          <button type="button" class="copy-btn" data-clipboard="btcAddr">
+            <i class="fas fa-copy"></i> Copy Address
+          </button>
+        </div>
+
+        <div class="crypto-card">
+          <div class="crypto-icon"><i class="fab fa-ethereum"></i></div>
+          <h3>Ethereum (ETH)</h3>
+          <div class="crypto-address" id="ethAddr">0x8aA64A471297255EcdA332831C26d3281EFcDc9c</div>
+          <button type="button" class="copy-btn" data-clipboard="ethAddr">
+            <i class="fas fa-copy"></i> Copy Address
+          </button>
+        </div>
+
+        <div class="crypto-card">
+          <div class="crypto-icon"><i class="fas fa-coins"></i></div>
+          <h3>USDT (TRC20)</h3>
+          <div class="crypto-address" id="usdtAddr">TDDaVJS2gbMskaATWm5e5uhsWj4jgaLGW1</div>
+          <button type="button" class="copy-btn" data-clipboard="usdtAddr">
+            <i class="fas fa-copy"></i> Copy Address
+          </button>
+        </div>
+      </div>
+
+      <div class="paypal-card">
+        <div class="paypal-card-left">
+          <div class="paypal-icon"><i class="fab fa-paypal"></i></div>
+          <div>
+            <h3>Pay with PayPal</h3>
+            <p>Fast, secure, and 100% anonymous. Opens in a new tab.</p>
+          </div>
+        </div>
+        <form action="https://upgrade.chat/1585798239796338821" method="post" target="_blank" id="paypalForm">
+          <input type="hidden" name="hosted_button_id" value="YOUR_PAYPAL_BUTTON_ID" />
+          <!-- Replace YOUR_PAYPAL_BUTTON_ID with your real PayPal Donate button ID -->
+          <button type="submit" class="paypal-custom-button">
+            <i class="fab fa-paypal"></i> Donate with PayPal
+          </button>
+        </form>
+      </div>
+      <p class="paypal-note">100% anonymous — PayPal does not share your identity with us.</p>
+
+      <div class="trust-strip">
+        <div class="trust-item"><i class="fas fa-lock"></i> SSL Encrypted</div>
+        <div class="trust-item"><i class="fas fa-user-secret"></i> No Tracking</div>
+        <div class="trust-item"><i class="fas fa-bolt"></i> Instant Confirmation</div>
+        <div class="trust-item"><i class="fas fa-globe"></i> Worldwide Accepted</div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="impact-section" data-aos="fade-up">
+      <h2 class="section-heading"><i class="fas fa-chart-line"></i> Where your <span class="accent">donation</span> goes</h2>
+      <p class="section-sub">Every dollar directly funds the archive. Here's what your support makes possible.</p>
+
+      <div class="impact-grid">
+        <div class="impact-card">
+          <div class="impact-icon"><i class="fas fa-folder-plus"></i></div>
+          <h4>Fresh Content</h4>
+          <p>We acquire new leaks and archives every single day — more creators, more countries, more drops.</p>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><i class="fas fa-bolt"></i></div>
+          <h4>Fast Servers</h4>
+          <p>Lightning-fast downloads and zero lag. Your donation keeps the vault running at peak speed.</p>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><i class="fas fa-database"></i></div>
+          <h4>More Storage</h4>
+          <p>500GB+ and growing. Help us expand to new servers and keep the archive organized and accessible.</p>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>24/7 Moderation</h4>
+          <p>Keep the community safe and clean. We invest in moderation so you can browse without worry.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" data-aos="fade-up">
+      <h2 class="section-heading"><i class="fas fa-question-circle"></i> Donation <span class="accent">FAQ</span></h2>
+      <p class="section-sub">Common questions about supporting the vault.</p>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4><i class="fas fa-lock"></i> Is my donation anonymous?</h4>
+          <p>Yes. Crypto transactions are pseudonymous by design, and PayPal never shares your identity with us. We don't track, store, or sell any personal information.</p>
+        </div>
+        <div class="faq-item">
+          <h4><i class="fas fa-hand-holding-heart"></i> What do you use donations for?</h4>
+          <p>All funds go directly back into the archive: acquiring new content, expanding storage, keeping servers fast, and maintaining 24/7 moderation.</p>
+        </div>
+        <div class="faq-item">
+          <h4><i class="fas fa-gift"></i> Do I get anything for donating?</h4>
+          <p>No personal perks — instead, every target hit unlocks a fresh drop for the whole community. You're funding more content for everyone.</p>
+        </div>
+        <div class="faq-item">
+          <h4><i class="fas fa-check-circle"></i> How do I know it went through?</h4>
+          <p>Crypto: check the transaction on the blockchain explorer. PayPal: you'll get an email receipt. The drop fund updates every 24 hours.</p>
+        </div>
+        <div class="faq-item">
+          <h4><i class="fas fa-credit-card"></i> Can I donate another way?</h4>
+          <p>Right now we accept BTC, ETH, USDT (TRC20), and PayPal. More methods are coming soon — join our Discord to vote on the next one.</p>
+        </div>
+        <div class="faq-item">
+          <h4><i class="fas fa-undo"></i> Can I get a refund?</h4>
+          <p>Donations are voluntary and non-refundable. That said, if something went wrong (duplicate payment, wrong amount), reach out on Discord or Telegram and we'll sort it out.</p>
+        </div>
+      </div>
+
+      <div class="thank-you">
+        <p><i class="fas fa-heart"></i> Thank you for supporting 0nlyLeaks. Every contribution keeps the vault alive.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3><i class="fas fa-folder-open"></i> 0nlyLeaks</h3><p style="max-width: 280px; color:#aaa;">The ultimate content archive – 5,000+ creators, 500GB+, updated hourly.</p></div>
+      <div><h4>Quick</h4><a href="index.html" style="display:block; color:#ccc;">Home</a><a href="index.html#pricing" style="display:block; color:#ccc;">Pricing</a><a href="leaks.html" style="display:block; color:#ccc;">Leaks</a><a href="donate.html" style="display:block; color:#ccc;">Donations</a></div>
+      <div><h4>Support</h4><a href="#" style="color:#ccc;">24/7 Telegram</a><a href="#" style="color:#ccc;">Discord Support</a><a href="#" style="color:#ccc;">Refund Policy</a></div>
+    </div>
+    <div class="copyright" style="text-align:center; padding-top: 3rem; border-top:1px solid #222; margin-top:2rem;">© 2025 0nlyLeaks – Premium content vault. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="back-to-top" id="backToTop">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true });
+
+  // ===== CURSOR GLOW =====
+  const cursor = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+  });
+
+  // ===== SCROLL PROGRESS =====
+  const scrollProgress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    scrollProgress.style.width = scrolled + '%';
+  }, { passive: true });
+
+  // ===== BACK TO TOP =====
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('active', window.scrollY > 400);
+  }, { passive: true });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ===== LAST UPDATED DATE =====
+  const lastUpdatedEl = document.getElementById('lastUpdated');
+  if (lastUpdatedEl) {
+    const now = new Date();
+    const opts = { month: 'short', day: 'numeric', year: 'numeric' };
+    lastUpdatedEl.textContent = now.toLocaleDateString('en-US', opts);
+  }
+
+  // ===== DROP FUND CONFIG =====
+  const DROP_GOAL = 500;
+  const DROP_TARGETS = [50, 100, 200, 300, 400, 500];
+
+  // ===== RENDER STATIC PROGRESS MARKERS =====
+  const progressBar = document.getElementById('progressBar');
+  if (progressBar) {
+    const markersHtml = DROP_TARGETS
+      .filter(t => t < DROP_GOAL)
+      .map(t => {
+        const pct = (t / DROP_GOAL) * 100;
+        return `<div class="progress-marker" style="left:${pct}%" data-label="$${t}"></div>`;
+      })
+      .join('');
+    progressBar.insertAdjacentHTML('beforeend', markersHtml);
+  }
+
+  // ===== COUNT-UP ANIMATION =====
+  function animateCount(element, target, duration = 1600) {
+    if (!element) return;
+    const startTime = performance.now();
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      element.innerText = '$' + current.toLocaleString();
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // ===== RENDER DROP TARGET CHIPS =====
+  function renderDropTargets(total) {
+    const container = document.getElementById('dropTargets');
+    if (!container) return;
+
+    const nextIndex = DROP_TARGETS.findIndex(t => total < t);
+
+    container.innerHTML = DROP_TARGETS.map((t, i) => {
+      const reached = total >= t;
+      const isNext = i === nextIndex;
+      const cls = reached ? 'reached' : (isNext ? 'next' : '');
+      const icon = reached
+        ? '<i class="fas fa-check"></i>'
+        : (isNext ? '<i class="fas fa-flag"></i>' : '<i class="fas fa-lock"></i>');
+      return `
+        <div class="drop-target ${cls}">
+          ${icon}
+          <span class="target-amount">$${t}</span>
+          <span class="target-drop">New drop</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ===== FETCH TOTALS & UPDATE UI =====
+  async function fetchTotals() {
+    try {
+      const totalRes = await fetch('total.txt?' + Date.now());
+      const donorsRes = await fetch('donors.txt?' + Date.now());
+      if (!totalRes.ok || !donorsRes.ok) throw new Error('File not found');
+      const total = parseInt(await totalRes.text());
+      const donors = parseInt(await donorsRes.text());
+      updateUI(total, donors);
+    } catch (err) {
+      console.warn('Could not load totals – using fallback values');
+      updateUI(216, 24);
+    }
+  }
+
+  function updateUI(total, donors) {
+    const totalElement = document.getElementById('totalRaisedDisplay');
+    const donorElement = document.getElementById('donorCountDisplay');
+    const progressFill = document.getElementById('progressFill');
+    const progressPercent = document.getElementById('progressPercent');
+    const nextMilestoneEl = document.getElementById('nextMilestone');
+
+    // Count-up total
+    animateCount(totalElement, total);
+
+    // Donor count
+    if (donorElement) {
+      donorElement.innerHTML = '<i class="fas fa-users"></i> <strong>' + donors.toLocaleString() + '</strong> supporters';
+    }
+
+    // Progress fill + percentage
+    const percentage = Math.min((total / DROP_GOAL) * 100, 100);
+    setTimeout(() => {
+      if (progressFill) progressFill.style.width = percentage + '%';
+    }, 300);
+    if (progressPercent) {
+      const startTime = performance.now();
+      function updatePct(t) {
+        const elapsed = t - startTime;
+        const p = Math.min(elapsed / 1400, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        progressPercent.innerText = (percentage * eased).toFixed(1) + '%';
+        if (p < 1) requestAnimationFrame(updatePct);
+      }
+      requestAnimationFrame(updatePct);
+    }
+
+    // Next drop target line
+    if (nextMilestoneEl) {
+      const nextTarget = DROP_TARGETS.find(t => total < t);
+      if (nextTarget) {
+        const remaining = nextTarget - total;
+        nextMilestoneEl.innerHTML =
+          '<i class="fas fa-flag"></i> Next drop target: <strong>$' + nextTarget +
+          '</strong> — <span class="remaining">$' + remaining.toLocaleString() + ' to go</span>';
+      } else {
+        nextMilestoneEl.innerHTML =
+          '<i class="fas fa-check-circle"></i> <strong>All targets reached</strong> — next drop imminent!';
+      }
+    }
+
+    // Drop target chips
+    renderDropTargets(total);
+  }
+
+  fetchTotals();
+
+  // ===== COPY ADDRESS BUTTONS =====
+  const copyBtns = document.querySelectorAll('.copy-btn');
+  copyBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const addrId = btn.getAttribute('data-clipboard');
+      const addrElement = document.getElementById(addrId);
+      if (addrElement) {
+        navigator.clipboard.writeText(addrElement.innerText).then(() => {
+          btn.classList.add('copied');
+          const original = btn.innerHTML;
+          btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          setTimeout(() => {
+            btn.innerHTML = original;
+            btn.classList.remove('copied');
+          }, 1600);
+        });
+      }
+    });
+  });
+
+  // ===== AMOUNT SELECTOR =====
+  const amountBtns = document.querySelectorAll('.amount-btn');
+  const customInput = document.getElementById('customAmount');
+  const summaryEl = document.getElementById('amountSummary');
+  let selectedAmount = 10;
+
+  function updateSummary() {
+    if (selectedAmount && selectedAmount > 0) {
+      summaryEl.innerHTML = `You're contributing <strong>$${selectedAmount}</strong> — send it to any crypto address below, or click PayPal and enter it there.`;
+    } else {
+      summaryEl.innerHTML = `Any amount helps — pick a preset or enter your own.`;
+    }
+  }
+
+  amountBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      amountBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedAmount = parseInt(btn.dataset.amount);
+      customInput.value = '';
+      updateSummary();
+    });
+  });
+
+  customInput.addEventListener('input', (e) => {
+    amountBtns.forEach(b => b.classList.remove('active'));
+    selectedAmount = parseInt(e.target.value) || 0;
+    updateSummary();
+  });
+
+  updateSummary();
+</script>
+</body>
+</html>
