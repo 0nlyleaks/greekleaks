@@ -116,6 +116,7 @@
       text-decoration: none;
       transition: all 0.3s;
       box-shadow: 0 10px 25px rgba(255, 47, 146, 0.5);
+      white-space: nowrap;
     }
     .purchase-btn:hover { transform: scale(1.03); box-shadow: 0 15px 35px rgba(255, 47, 146, 0.8); }
 
@@ -198,6 +199,7 @@
       filter: drop-shadow(0 0 40px rgba(255, 47, 146, 0.7));
       border-radius: 48px;
       transition: all 0.4s;
+      display: block;
     }
     .image-3d:hover img { transform: scale(1.02) rotateY(2deg); }
     .glow-orb {
@@ -244,6 +246,7 @@
       justify-content: center;
       font-size: 3rem;
       box-shadow: 0 0 20px #5865f2;
+      flex-shrink: 0;
     }
     .discord-info-widget h3 {
       font-size: 1.8rem;
@@ -390,6 +393,7 @@
       gap: 24px;
       justify-content: center;
       margin-top: 20px;
+      flex-wrap: wrap;
     }
     .social-btn {
       padding: 14px 34px;
@@ -406,7 +410,7 @@
     .faq { padding: 110px 0; background: #020006; }
     .faq-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
       gap: 2rem;
       margin-top: 3rem;
     }
@@ -533,41 +537,193 @@
       letter-spacing: 0.3px;
     }
 
+    /* ==================== RESPONSIVE ==================== */
+
+    /* Tablet & smaller desktop */
     @media (max-width: 1100px) {
       .container { padding: 0 30px; }
+      .hero { padding: 80px 0 100px; }
       .hero h1 { font-size: 3.5rem; }
-      .hero-container { flex-direction: column; text-align: center; }
-      .hero-stats { justify-content: center; }
-      .discord-widget { flex-direction: column; align-items: stretch; text-align: center; gap: 20px; }
+      .hero-container { flex-direction: column; text-align: center; gap: 60px; }
+      .hero-subtitle { font-size: 1.15rem; margin-left: auto; margin-right: auto; }
+      .hero-stats { justify-content: center; gap: 2rem 3rem; }
+      .stat-number { font-size: 2.6rem; }
+      .discord-widget { flex-direction: column; align-items: stretch; text-align: center; gap: 20px; padding: 22px 24px; }
       .discord-left { flex-direction: column; text-align: center; }
       .discord-info-widget h3 { white-space: normal; }
       .nav-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+      .pricing, .community, .faq { padding: 80px 0; }
+      .plan { padding: 2rem; }
     }
+
+    /* Tablet portrait / large phones */
     @media (max-width: 768px) {
       .footer-grid {
         grid-template-columns: 1fr;
         gap: 2.5rem;
         text-align: center;
       }
-      .footer-brand p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .footer-col h4::after {
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      .footer-col a {
-        margin: 0 auto;
-      }
-      .social-links {
-        justify-content: center;
-      }
+      .footer-brand p { margin-left: auto; margin-right: auto; }
+      .footer-col h4::after { left: 50%; transform: translateX(-50%); }
+      .footer-col a { margin: 0 auto; }
+      .social-links { justify-content: center; }
+
+      .hero { padding: 60px 0 80px; }
+      .hero h1 { font-size: 2.6rem; line-height: 1.15; margin-bottom: 1.2rem; }
+      .hero-subtitle { font-size: 1rem; margin-bottom: 1.6rem; }
+      .hero-container { gap: 40px; }
+      .hero-stats { gap: 1.5rem 2rem; margin: 1.8rem 0; }
+      .stat-number { font-size: 2rem; }
+      .cta-button { padding: 1rem 2.2rem; font-size: 1.05rem; }
+
+      .discord-widget { padding: 20px 18px; gap: 16px; border-radius: 32px; }
+      .discord-icon-large { width: 56px; height: 56px; font-size: 1.8rem; }
+      .discord-info-widget h3 { font-size: 1.2rem; }
+      .discord-info-widget p { font-size: 0.8rem; }
+      .join-discord-button { padding: 10px 22px; font-size: 0.9rem; }
+
+      .pricing, .community, .faq { padding: 60px 0; }
+      .section-title { font-size: 2rem; }
+      .section-subtitle { font-size: 1rem; margin: 0.8rem auto 2rem; }
+
+      .plans-container { gap: 1.5rem; }
+      .plan { padding: 1.75rem; min-width: 0; }
+      .plan h3 { font-size: 1.4rem; }
+      .price { font-size: 2.4rem; }
+      .plan-features li { font-size: 0.9rem; margin-bottom: 12px; }
+      .plan-button { padding: 14px; font-size: 0.95rem; }
+
+      .community-stats { gap: 1.2rem; margin: 2rem 0; }
+      .community-stat { padding: 1.2rem 1.5rem; min-width: 130px; }
+      .community-stat-number { font-size: 2.2rem; }
+      .community-stat > div:last-child { font-size: 0.8rem; }
+
+      .categories-row { gap: 12px; margin: 30px 0 20px; }
+      .category-card { width: calc(50% - 6px); max-width: 200px; padding: 16px 12px; }
+      .category-icon { font-size: 2rem; margin-bottom: 10px; }
+      .category-card h4 { font-size: 1rem; }
+      .category-card p { font-size: 0.72rem; }
+
+      .social-buttons { gap: 12px; }
+      .social-btn { padding: 12px 20px; font-size: 0.88rem; }
+
+      .faq-grid { margin-top: 2rem; gap: 1.2rem; }
+      .faq-item { padding: 1.5rem; border-radius: 1.5rem; }
+      .faq-item h4 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+      .faq-item p { font-size: 0.88rem; }
     }
-    @media (max-width: 760px) {
-      .section-title { font-size: 2.3rem; }
-      .discord-info-widget h3 { font-size: 1.4rem; }
-      .category-card { width: 160px; padding: 15px; }
+
+    /* Phone */
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+
+      /* Header: 2-row grid — logo + CTA on top, nav below */
+      .header-content {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px 12px;
+        padding: 12px 0;
+        align-items: center;
+      }
+      .logo { grid-column: 1; grid-row: 1; font-size: 1.3rem; gap: 8px; }
+      .logo i { font-size: 1.5rem; }
+      .purchase-btn { grid-column: 2; grid-row: 1; padding: 8px 14px; font-size: 0.72rem; border-radius: 40px; }
+      .purchase-btn i { font-size: 0.8rem; }
+      .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 0.6rem; padding-top: 2px; }
+      .nav-links a { font-size: 0.75rem; }
+
+      /* Hero */
+      .hero { padding: 40px 0 60px; }
+      .hero-container { gap: 32px; }
+      .hero h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 1rem; }
+      .hero-subtitle { font-size: 0.95rem; margin-bottom: 1.5rem; }
+      .hero-stats { gap: 1rem 1.5rem; margin: 1.5rem 0; }
+      .stat-number { font-size: 1.7rem; }
+      .hero-stats > div > div:last-child { font-size: 0.75rem; }
+      .cta-button { padding: 0.9rem 1.8rem; font-size: 0.95rem; border-radius: 50px; }
+
+      /* Override inline-styled badge */
+      .hero-content > div:first-child {
+        padding: 6px 14px !important;
+        font-size: 0.72rem !important;
+        margin-bottom: 12px !important;
+      }
+
+      .image-3d { max-width: 340px; }
+
+      /* Discord widget */
+      .discord-widget { margin-top: 28px; padding: 18px 16px; gap: 14px; border-radius: 28px; }
+      .discord-left { gap: 14px; }
+      .discord-icon-large { width: 48px; height: 48px; font-size: 1.5rem; }
+      .discord-info-widget h3 { font-size: 1.05rem; margin-bottom: 4px; }
+      .discord-info-widget p { font-size: 0.75rem; margin-bottom: 4px; }
+      .online-status { font-size: 0.68rem; padding: 4px 10px; }
+      .join-discord-button { padding: 10px 20px; font-size: 0.82rem; border-radius: 40px; }
+
+      /* Sections */
+      .pricing, .community, .faq { padding: 50px 0; }
+      .section-title { font-size: 1.7rem; letter-spacing: -0.01em; }
+      .section-subtitle { font-size: 0.9rem; margin: 0.6rem auto 1.5rem; padding: 0 8px; }
+
+      /* Plans */
+      .plans-container { gap: 2rem; }
+      .plan { padding: 1.5rem; border-radius: 1.5rem; }
+      .plan.popular { padding-top: 2rem; }
+      .popular-badge { font-size: 0.68rem; padding: 5px 18px; margin: -32px auto 0; }
+      .plan h3 { font-size: 1.25rem; }
+      .price { font-size: 2rem; margin: 0.6rem 0; }
+      .price span { font-size: 0.85rem; }
+      .plan-features li { font-size: 0.85rem; margin-bottom: 10px; gap: 10px; }
+      .plan-features li i { font-size: 1rem; width: 20px; }
+      .plan-button { padding: 12px; font-size: 0.88rem; border-radius: 50px; margin-top: 1.5rem; }
+
+      /* Community */
+      .community-stats { gap: 0.8rem; margin: 1.5rem 0; }
+      .community-stat { padding: 1rem 1.2rem; min-width: 0; flex: 1 1 calc(33% - 0.8rem); max-width: 150px; }
+      .community-stat-number { font-size: 1.8rem; }
+      .community-stat > div:last-child { font-size: 0.7rem; }
+
+      .categories-row { gap: 10px; margin: 25px 0 20px; }
+      .category-card { width: calc(50% - 5px); padding: 14px 10px; border-radius: 20px; }
+      .category-icon { font-size: 1.8rem; margin-bottom: 8px; }
+      .category-card h4 { font-size: 0.9rem; margin-bottom: 4px; }
+      .category-card p { font-size: 0.65rem; }
+
+      .social-buttons { gap: 10px; margin-top: 15px; }
+      .social-btn { padding: 10px 18px; font-size: 0.8rem; gap: 8px; border-radius: 40px; }
+
+      /* FAQ */
+      .faq-grid { margin-top: 1.5rem; gap: 1rem; }
+      .faq-item { padding: 1.25rem; border-radius: 1.2rem; }
+      .faq-item h4 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+      .faq-item p { font-size: 0.82rem; line-height: 1.5; }
+
+      /* Footer */
+      footer { padding: 50px 0 25px; }
+      .footer-grid { gap: 2rem; padding-bottom: 1.5rem; }
+      .footer-brand h3 { font-size: 1.35rem; }
+      .footer-brand p { font-size: 0.85rem; }
+      .social-links a { width: 34px; height: 34px; font-size: 0.9rem; }
+      .footer-col h4 { font-size: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.6rem; }
+      .footer-col a { font-size: 0.85rem; padding: 0.35rem 0; }
+      .copyright { font-size: 0.75rem; padding-top: 1.5rem; }
+    }
+
+    /* Small phones */
+    @media (max-width: 380px) {
+      .hero h1 { font-size: 1.65rem; }
+      .hero-subtitle { font-size: 0.88rem; }
+      .stat-number { font-size: 1.5rem; }
+      .cta-button { padding: 0.8rem 1.6rem; font-size: 0.88rem; }
+      .join-discord-button { padding: 9px 16px; font-size: 0.78rem; }
+      .plan { padding: 1.3rem; }
+      .plan h3 { font-size: 1.15rem; }
+      .price { font-size: 1.8rem; }
+      .category-card { padding: 12px 8px; }
+      .category-icon { font-size: 1.6rem; }
+      .category-card h4 { font-size: 0.85rem; }
+      .category-card p { font-size: 0.6rem; }
+      .community-stat-number { font-size: 1.6rem; }
     }
   </style>
 </head>
@@ -582,7 +738,7 @@
         <a href="#">HOME</a>
         <a href="#pricing">PRICING</a>
         <a href="leaks.html">LEAKS</a>
-        <a href="donations.html">DONATIONS</a>
+        <a href="donate.html">DONATIONS</a>
       </div>
       <a href="#pricing" class="purchase-btn"><i class="fas fa-gem"></i> UNLOCK VAULT</a>
     </div>
