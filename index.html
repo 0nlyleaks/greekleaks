@@ -299,6 +299,8 @@
       margin: 1rem auto 3rem;
       font-size: 1.2rem;
     }
+
+    /* ==================== PLANS ==================== */
     .plans-container {
       display: flex;
       gap: 2rem;
@@ -306,6 +308,7 @@
       justify-content: center;
       margin-top: 2rem;
     }
+
     .plan {
       background: rgba(12, 12, 28, 0.85);
       backdrop-filter: blur(12px);
@@ -315,15 +318,41 @@
       border: 1px solid rgba(255, 47, 146, 0.3);
       flex: 1;
       min-width: 280px;
+      position: relative;
     }
     .plan:hover { transform: translateY(-20px); border-color: #ff2f92; box-shadow: 0 40px 60px rgba(0,0,0,0.8); }
     .plan.popular { border: 2px solid #ff2f92; background: linear-gradient(145deg, #1a1025, #0b0b18); }
     .plan.free-tier { border: 1px solid #4a4a6a; background: rgba(10,10,20,0.9); }
-    .popular-badge { background: #ff2f92; width: fit-content; margin: -48px auto 0; padding: 6px 28px; border-radius: 60px; font-weight: 800; color: #000; }
+
+    .plan h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 1rem;
+      color: #fff;
+    }
+
+    /* Popular badge: absolutely positioned so it straddles the top border */
+    .popular-badge {
+      background: #ff2f92;
+      width: fit-content;
+      padding: 6px 28px;
+      border-radius: 60px;
+      font-weight: 800;
+      color: #000;
+      white-space: nowrap;
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
     .price { font-size: 3rem; font-weight: 800; margin: 1rem 0; }
     .price span { font-size: 1.2rem; font-weight: 500; color: #aaa; }
     .plan-features li { list-style: none; display: flex; gap: 14px; margin-bottom: 16px; align-items: center; font-size: 1rem; }
-    .plan-features li i { color: #ff2f92; width: 24px; font-size: 1.2rem; }
+    .plan-features li i { color: #ff2f92; width: 24px; font-size: 1.2rem; flex-shrink: 0; }
     .plan-button { display: block; background: linear-gradient(105deg, #ff2f92, #ff69b4); text-align: center; padding: 16px; border-radius: 60px; font-weight: 800; text-decoration: none; color: #000; margin-top: 2rem; transition: 0.2s; }
     .plan-button-free { background: #2a2a3c; color: white; }
     .plan-button:hover { filter: brightness(1.05); transform: scale(0.98); }
@@ -556,6 +585,30 @@
       .plan { padding: 2rem; }
     }
 
+    /* === STACK PLANS ON TABLET + PHONE === */
+    @media (max-width: 900px) {
+      .plans-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 2.75rem;
+      }
+      .plan {
+        flex: none;
+        width: 100%;
+        max-width: 500px;
+        min-width: 0;
+        padding: 2rem 1.75rem;
+        border-radius: 1.75rem;
+      }
+      .plan h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+      .price { font-size: 2.6rem; margin: 0.6rem 0; }
+      .price span { font-size: 1.05rem; }
+      .plan-features li { font-size: 0.95rem; margin-bottom: 13px; gap: 12px; }
+      .plan-features li i { font-size: 1.05rem; width: 22px; }
+      .plan-button { padding: 14px; font-size: 0.95rem; margin-top: 1.75rem; }
+      .popular-badge { padding: 6px 22px; font-size: 0.72rem; top: -13px; }
+    }
+
     /* Tablet portrait / large phones */
     @media (max-width: 768px) {
       .footer-grid {
@@ -585,13 +638,6 @@
       .pricing, .community, .faq { padding: 60px 0; }
       .section-title { font-size: 2rem; }
       .section-subtitle { font-size: 1rem; margin: 0.8rem auto 2rem; }
-
-      .plans-container { gap: 1.5rem; }
-      .plan { padding: 1.75rem; min-width: 0; }
-      .plan h3 { font-size: 1.4rem; }
-      .price { font-size: 2.4rem; }
-      .plan-features li { font-size: 0.9rem; margin-bottom: 12px; }
-      .plan-button { padding: 14px; font-size: 0.95rem; }
 
       .community-stats { gap: 1.2rem; margin: 2rem 0; }
       .community-stat { padding: 1.2rem 1.5rem; min-width: 130px; }
@@ -642,7 +688,6 @@
       .hero-stats > div > div:last-child { font-size: 0.75rem; }
       .cta-button { padding: 0.9rem 1.8rem; font-size: 0.95rem; border-radius: 50px; }
 
-      /* Override inline-styled badge */
       .hero-content > div:first-child {
         padding: 6px 14px !important;
         font-size: 0.72rem !important;
@@ -665,17 +710,29 @@
       .section-title { font-size: 1.7rem; letter-spacing: -0.01em; }
       .section-subtitle { font-size: 0.9rem; margin: 0.6rem auto 1.5rem; padding: 0 8px; }
 
-      /* Plans */
-      .plans-container { gap: 2rem; }
-      .plan { padding: 1.5rem; border-radius: 1.5rem; }
-      .plan.popular { padding-top: 2rem; }
-      .popular-badge { font-size: 0.68rem; padding: 5px 18px; margin: -32px auto 0; }
-      .plan h3 { font-size: 1.25rem; }
-      .price { font-size: 2rem; margin: 0.6rem 0; }
+      /* Plans — tighter sizing for stacked cards */
+      .plans-container { gap: 2.5rem; }
+      .plan {
+        padding: 1.5rem 1.25rem;
+        border-radius: 1.25rem;
+        max-width: 100%;
+      }
+      .plan h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+      .price { font-size: 2rem; margin: 0.5rem 0; }
       .price span { font-size: 0.85rem; }
-      .plan-features li { font-size: 0.85rem; margin-bottom: 10px; gap: 10px; }
-      .plan-features li i { font-size: 1rem; width: 20px; }
-      .plan-button { padding: 12px; font-size: 0.88rem; border-radius: 50px; margin-top: 1.5rem; }
+      .plan-features li {
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .plan-features li i {
+        font-size: 0.95rem;
+        width: 18px;
+        margin-top: 3px;
+      }
+      .plan-button { padding: 12px; font-size: 0.85rem; border-radius: 40px; margin-top: 1.25rem; }
+      .popular-badge { padding: 4px 18px; font-size: 0.62rem; top: -10px; }
 
       /* Community */
       .community-stats { gap: 0.8rem; margin: 1.5rem 0; }
@@ -716,9 +773,10 @@
       .stat-number { font-size: 1.5rem; }
       .cta-button { padding: 0.8rem 1.6rem; font-size: 0.88rem; }
       .join-discord-button { padding: 9px 16px; font-size: 0.78rem; }
-      .plan { padding: 1.3rem; }
-      .plan h3 { font-size: 1.15rem; }
+      .plan { padding: 1.25rem 1rem; }
+      .plan h3 { font-size: 1.1rem; }
       .price { font-size: 1.8rem; }
+      .plan-features li { font-size: 0.8rem; }
       .category-card { padding: 12px 8px; }
       .category-icon { font-size: 1.6rem; }
       .category-card h4 { font-size: 0.85rem; }
